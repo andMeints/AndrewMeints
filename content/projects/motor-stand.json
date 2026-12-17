@@ -51,5 +51,9 @@
   ],
   "related": [
     "powered-brace"
-  ]
+  ],
+  "hero": {
+    "path": "assets/images/motor-stand/fixture.jpg",
+    "repeat_in_section": true
+  }
 }

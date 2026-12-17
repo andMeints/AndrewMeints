@@ -49,5 +49,9 @@
   ],
   "related": [
     "plant-watering"
-  ]
+  ],
+  "hero": {
+    "path": "assets/images/matlab-connect-four/game-board.jpg",
+    "repeat_in_section": true
+  }
 }

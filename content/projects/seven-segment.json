@@ -92,5 +92,9 @@
   ],
   "related": [
     "top-loader-classifier"
-  ]
+  ],
+  "hero": {
+    "path": "assets/images/seven-segment/physical-breadboard-full.jpg",
+    "repeat_in_section": true
+  }
 }

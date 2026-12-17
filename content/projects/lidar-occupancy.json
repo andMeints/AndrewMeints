@@ -86,5 +86,9 @@
       "label": "View the occupancy-detection code on GitHub",
       "url": "https://github.com/andMeints/occupancy-detection"
     }
-  ]
+  ],
+  "hero": {
+    "path": "assets/images/lidar-occupancy/yd-lidar-scanner.jpg",
+    "repeat_in_section": false
+  }
 }

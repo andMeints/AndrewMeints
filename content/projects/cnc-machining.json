@@ -104,5 +104,9 @@
   ],
   "related": [
     "wii-remote"
-  ]
+  ],
+  "hero": {
+    "path": "assets/images/cnc-machining/aluminum-contours.jpg",
+    "repeat_in_section": true
+  }
 }

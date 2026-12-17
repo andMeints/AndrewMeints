@@ -80,5 +80,9 @@
   ],
   "related": [
     "motor-stand"
-  ]
+  ],
+  "hero": {
+    "path": "assets/images/powered-brace/brace-assembly.jpg",
+    "repeat_in_section": true
+  }
 }
