@@ -138,5 +138,11 @@
   },
   "related": [
     "lidar-occupancy"
+  ],
+  "videos": [
+    {
+      "title": "Top loader classifier demonstration",
+      "youtube_id": "4KROFte17G0"
+    }
   ]
 }

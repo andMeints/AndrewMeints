@@ -21,6 +21,9 @@ BASE = re.compile(r"/(?:[A-Za-z0-9][A-Za-z0-9-]*/)*")
 RESUME = "assets/andrew-meints-resume.pdf"
 MEDIA_TYPES = {".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
 SITE_CSS = "assets/css/site.css"
+SITE_JS = "assets/js/site.js"
+YOUTUBE_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+CAD_TYPES = {".glb", ".stl", ".step", ".stp", ".3mf"}
 GENERATOR_MARKER = "andrew-meints-portfolio-v1"
 
 
@@ -147,6 +150,15 @@ def validate_content():
         for link in array(project.get("links", []), f"{slug} external links"):
             nonempty_text(link["label"], "link label")
             validate_url(link["url"])
+        for video in array(project.get("videos", []), f"{slug} videos"):
+            nonempty_text(video["title"], "video title")
+            if "credit" in video:
+                nonempty_text(video["credit"], "video credit")
+            if not YOUTUBE_ID.fullmatch(nonempty_text(video["youtube_id"], "YouTube video ID")):
+                raise ValueError(f"{slug} contains an invalid YouTube video ID")
+        for model in array(project.get("cad_files", []), f"{slug} CAD files"):
+            nonempty_text(model["label"], "CAD file label")
+            assets.add(asset_path(model["path"], f"assets/cad/{slug}/", CAD_TYPES))
         if "evidence_table" in project:
             table = project["evidence_table"]
             nonempty_text(table["heading"], "evidence heading")
@@ -241,11 +253,10 @@ def project_cover(project):
 
 
 def home_contents(profile, projects, href, links):
-    featured = next(iter(projects.values()))
     portrait = profile.get("portrait")
-    hero = portrait or next(iter(featured['figures']), None)
-    hero_sizes = "(min-width: 1280px) 490px, (min-width: 768px) 40vw, 92vw"
-    intro_figure = full_figure(hero, href, immediate=True, css="portrait" if portrait else "", sizes=hero_sizes)
+    hero_sizes = "(min-width: 1280px) 405px, (min-width: 768px) 35vw, 86vw"
+    intro_figure = (full_figure(portrait, href, immediate=True, css="portrait", sizes=hero_sizes)
+                    if portrait else '<div class="portrait portrait-placeholder" aria-hidden="true"></div>')
     skills = []
     for skill in profile["skills"]:
         project = projects.get(skill.get("project"))
@@ -268,7 +279,7 @@ def home_contents(profile, projects, href, links):
                               takeaway=escape(project["takeaway"]), role=escape(project["role"])))
     return render("home", **links, education=escape(profile["education"]),
                   introduction=escape(profile["introduction"]), skill_entries="".join(skills),
-                  entries="".join(entries), intro_class="has-media" if hero else "", intro_figure=intro_figure)
+                  entries="".join(entries), intro_figure=intro_figure)
 
 
 def case_contents(project, projects, href, links):
@@ -280,11 +291,35 @@ def case_contents(project, projects, href, links):
             paragraphs += f"<ol>{steps}</ol>"
         sections.append(f'<section class="case-section"><h2>{escape(section["heading"])}</h2>{paragraphs}</section>')
     figures = project["figures"]
+    gallery = ""
     if len(figures) > 1:
         images = "".join(full_figure(figure, href, direct=True,
-                                     sizes="(min-width: 1280px) 584px, (min-width: 640px) 45vw, 92vw")
+                                     sizes="(min-width: 1280px) 530px, (min-width: 640px) 42vw, 86vw")
                          for figure in figures[1:])
-        sections.append(f'<div class="supporting-figures">{images}</div>')
+        gallery = (f'<section class="case-section"><h2>Project images</h2>'
+                   f'<div class="supporting-figures">{images}</div></section>')
+
+    videos = []
+    for video in project.get("videos", []):
+        title = escape(video["title"])
+        video_id = video["youtube_id"]
+        credit = f'<p class="video-credit">{escape(video["credit"])}</p>' if "credit" in video else ""
+        videos.append(f'<div class="video-card" data-youtube="{video_id}"><h3>{title}</h3>{credit}'
+                      f'<div class="video-actions"><a href="https://youtu.be/{video_id}">Watch on YouTube</a></div>'
+                      '</div>')
+    video_section = ""
+    if videos:
+        video_section = f'<section class="case-section"><h2>Project video</h2>{"".join(videos)}</section>'
+
+    cad_links = []
+    for model in project.get("cad_files", []):
+        file_type = PurePosixPath(model["path"]).suffix[1:].upper()
+        cad_links.append(f'<li><a href="{escape(href(model["path"]))}" download>'
+                         f'{escape(model["label"])} ({file_type})</a></li>')
+    cad_section = ""
+    if cad_links:
+        cad_section = f'<section class="case-section"><h2>CAD files</h2><ul>{"".join(cad_links)}</ul></section>'
+
     metadata = {
         "Role": project["role"],
         "Team context": project["context"],
@@ -311,7 +346,8 @@ def case_contents(project, projects, href, links):
     return render("case", **links, title=escape(project["title"]), takeaway=escape(project["takeaway"]),
                   metadata=details, lead=full_figure(next(iter(figures), None), href, immediate=True, direct=True,
                                    css="lead-figure", sizes="(min-width: 1044px) 960px, 92vw"),
-                  sections="".join(sections), related=related_html, evidence=evidence)
+                  sections="".join(sections), gallery=gallery, videos=video_section, cad=cad_section,
+                  related=related_html, evidence=evidence)
 
 
 def write(path, value):
@@ -344,7 +380,7 @@ def generate(staging, preview, base):
     sources = [static]
     if preview:
         sources.insert(0, ROOT.parent / "ReviewAssets")
-    copy_assets(staging, [static], {SITE_CSS})
+    copy_assets(staging, [static], {SITE_CSS, SITE_JS})
     copy_assets(staging, sources, assets)
     css = (staging / SITE_CSS).read_text(encoding="utf-8")
 
@@ -354,7 +390,8 @@ def generate(staging, preview, base):
 
         links = page_links(profile, href)
         page = render("layout", title=escape(title), description=escape(description),
-                      stylesheet=escape(href(SITE_CSS)), robots="noindex, nofollow" if preview else "index, follow",
+                      stylesheet=escape(href(SITE_CSS)), script=escape(href(SITE_JS)),
+                      robots="noindex, nofollow" if preview else "index, follow",
                       main_class=kind, header=render("header", **links), footer=render("footer", **links),
                       content=contents(href, links))
         write(staging / directory / "index.html", page)

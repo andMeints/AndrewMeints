@@ -29,6 +29,14 @@ Build into the generated preview directory to check changes. Keep the résumé, 
 
 See [the browser-test instructions](tests/README.md) for the responsive matrix and private QA reports.
 
+### Add portraits, project photographs and CAD files
+
+For the portrait, add a figure record named `portrait` to `content/profile.json` and place its image and variants under `ReviewAssets/assets/images/profile/`. Use a 4:5 image with room around the face. It replaces the blue panel automatically.
+
+Append more figures to the relevant project's `figures` array. Use the first figure as the case's main image. Set a separate `cover` record if the project grid needs a different view. Keep each image's original proportions and include alt text, dimensions and a caption.
+
+When files are ready for review, stage approved CAD derivatives under `ReviewAssets/assets/cad/<slug>/`. Add a `cad_files` array to the matching case with entries such as `{"label": "Assembly model", "path": "assets/cad/<slug>/assembly.step"}`. Supported formats are GLB, STL, STEP, STP and 3MF. Record the expected units where they matter and review the derivative for proprietary geometry and identifying metadata. The case page shows a download section only when entries exist. Keep editable originals private. An interactive model viewer can be added when there is a real model to validate.
+
 ## Release after approval
 
 Use only assets cleared by Andrew. Stage reviewed web derivatives and the approved résumé at the declared paths under `static/assets/`. The release builder reads assets from that directory. Verify the repository and Pages base with Andrew before generation and deployment.

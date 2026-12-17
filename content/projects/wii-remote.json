@@ -118,5 +118,12 @@
     ],
     "alt": "Underside rendering of the B trigger showing molded ribs, posts and a curved outer edge.",
     "caption": "The B trigger underside shows the ribs and recesses I measured using offsets from accessible surfaces."
-  }
+  },
+  "videos": [
+    {
+      "title": "Wii Remote exploded assembly",
+      "youtube_id": "2XNoPTdFNJ8",
+      "credit": "Uploaded by Owen Pickering."
+    }
+  ]
 }

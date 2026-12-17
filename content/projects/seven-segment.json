@@ -26,46 +26,67 @@
   ],
   "figures": [
     {
-      "path": "assets/images/seven-segment/physical-breadboard.jpg",
-      "width": 1238,
-      "height": 1600,
+      "path": "assets/images/seven-segment/physical-breadboard-full.jpg",
+      "width": 1388,
+      "height": 1850,
       "variants": [
         {
-          "path": "assets/images/seven-segment/physical-breadboard-480.webp",
+          "path": "assets/images/seven-segment/physical-breadboard-full-480.webp",
           "width": 480
         },
         {
-          "path": "assets/images/seven-segment/physical-breadboard-800.webp",
+          "path": "assets/images/seven-segment/physical-breadboard-full-800.webp",
           "width": 800
         },
         {
-          "path": "assets/images/seven-segment/physical-breadboard-1238.webp",
-          "width": 1238
+          "path": "assets/images/seven-segment/physical-breadboard-full-1388.webp",
+          "width": 1388
         }
       ],
-      "alt": "Physical breadboard with integrated circuits and colored jumper wires.",
-      "caption": "I transferred the logic to a physical breadboard with integrated circuits and jumper wires."
+      "alt": "Full bench photograph of the wired breadboard, the seven-segment display and the NI myDAQ.",
+      "caption": "The full bench photo shows the wired circuit, its display and the data acquisition hardware."
     },
     {
-      "path": "assets/images/seven-segment/multisim-detail.jpg",
+      "path": "assets/images/seven-segment/multisim-schematic.jpg",
       "width": 1400,
-      "height": 556,
+      "height": 1396,
       "variants": [
         {
-          "path": "assets/images/seven-segment/multisim-detail-480.webp",
+          "path": "assets/images/seven-segment/multisim-schematic-480.webp",
           "width": 480
         },
         {
-          "path": "assets/images/seven-segment/multisim-detail-800.webp",
+          "path": "assets/images/seven-segment/multisim-schematic-800.webp",
           "width": 800
         },
         {
-          "path": "assets/images/seven-segment/multisim-detail-1400.webp",
+          "path": "assets/images/seven-segment/multisim-schematic-1400.webp",
           "width": 1400
         }
       ],
-      "alt": "Upper portion of a Multisim breadboard layout showing the clock and input wiring.",
-      "caption": "Detail of the simulated wiring used to plan the breadboard build."
+      "alt": "NI Multisim schematic showing the timer, flip-flops, logic gates and display. A portion of the output wiring is masked.",
+      "caption": "The NI Multisim schematic shows how the 555 timer, flip-flops and display connect. Output logic that could reveal the original sequence is masked."
+    },
+    {
+      "path": "assets/images/seven-segment/breadboard-layout.jpg",
+      "width": 1400,
+      "height": 1484,
+      "variants": [
+        {
+          "path": "assets/images/seven-segment/breadboard-layout-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/seven-segment/breadboard-layout-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/seven-segment/breadboard-layout-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Simulated breadboard layout with three rows of components and wiring. A portion of the output wiring is masked.",
+      "caption": "The simulated breadboard layout helped place the components and route the wiring. The sequence-specific output connections are masked."
     }
   ],
   "related": [
