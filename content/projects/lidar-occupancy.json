@@ -14,19 +14,22 @@
       "heading": "Establishing a baseline",
       "paragraphs": [
         "The lab was exploring ways to detect a fall without cameras or wearable sensors. My part was room occupancy using a rotating YD-LiDAR, which measures distance at successive angles. I recorded an initial scan as a reference and compared new range readings with that baseline in Python."
-      ]
+      ],
+      "id": "baseline"
     },
     {
       "heading": "Inspecting changes as the scanner runs",
       "paragraphs": [
         "I used a live polar plot to put the initial and latest scans on the same axes. Angle around the circle shows the scanner direction. Distance from the center shows the measured range. The blue trace is the reference, and the dashed orange trace is the latest scan. Updating the plot during collection let me inspect where returns changed as the detection code ran."
-      ]
+      ],
+      "id": "scan-comparison"
     },
     {
       "heading": "Scope of the occupancy work",
       "paragraphs": [
         "My code addressed whether a person entered the scanned area. The wider lab effort investigated fall detection. The example image shows the plotting interface with overlapping traces, so it illustrates how the scans are displayed."
-      ]
+      ],
+      "id": "scope"
     }
   ],
   "figures": [
@@ -49,7 +52,8 @@
         }
       ],
       "alt": "Blue rotating YD-LiDAR unit with its base and motor visible.",
-      "caption": "The rotating scanner measures distances around the room at successive angles."
+      "caption": "The rotating scanner measures distances around the room at successive angles.",
+      "section": "baseline"
     },
     {
       "path": "assets/images/lidar-occupancy/polar-plot.jpg",
@@ -70,7 +74,8 @@
         }
       ],
       "alt": "Polar plot with angle and range scales and a legend for the initial scan and latest scan.",
-      "caption": "The plot overlays an initial scan in blue and the most recent scan in dashed orange. The traces overlap near the center in this screenshot."
+      "caption": "The plot overlays an initial scan in blue and the most recent scan in dashed orange. The traces overlap near the center in this screenshot.",
+      "section": "scan-comparison"
     }
   ],
   "related": [

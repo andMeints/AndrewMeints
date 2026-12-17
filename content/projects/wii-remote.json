@@ -14,19 +14,22 @@
       "heading": "Measuring the molded parts",
       "paragraphs": [
         "We reverse engineered a Wii Remote as a team. I modeled the B trigger and D-pad, made the dimensioned drawing for the battery coil, and assembled the parts from our four-person team into the complete SOLIDWORKS model. The curved underside of the trigger and its internal ribs made it difficult to take direct measurements."
-      ]
+      ],
+      "id": "molded-parts"
     },
     {
       "heading": "Finding dimensions by subtraction",
       "paragraphs": [
         "I chose an origin on the trigger and measured to the endpoints and peaks of its arcs. Those points gave me enough geometry to rebuild the profile with lines and arcs. Where the calipers could not reach between ribs, I took measurements from accessible faces and subtracted the offsets to locate the hidden features."
-      ]
+      ],
+      "id": "measurements"
     },
     {
       "heading": "Checking one drop orientation",
       "paragraphs": [
         "The full assembly was too detailed to mesh for the impact study, so we removed the internal features and modeled the front and back plates as a simplified shell. At the first point of contact in one 2 m drop orientation, the model gave a peak von Mises stress of 25.62 MPa and a factor of safety of 1.17 against a 30 MPa ABS reference strength. Those figures apply to the simplified shell in that orientation."
-      ]
+      ],
+      "id": "drop-simulation"
     }
   ],
   "figures": [
@@ -49,7 +52,8 @@
         }
       ],
       "alt": "SOLIDWORKS rendering of the assembled Wii Remote standing upright.",
-      "caption": "I assembled this SOLIDWORKS model from the parts our four-person team modeled."
+      "caption": "I assembled this SOLIDWORKS model from the parts our four-person team modeled.",
+      "section": "molded-parts"
     },
     {
       "path": "assets/images/wii-remote/trigger-underside.jpg",
@@ -70,7 +74,8 @@
         }
       ],
       "alt": "Underside rendering of the B trigger showing molded ribs, posts and a curved outer edge.",
-      "caption": "The B trigger underside shows the ribs and recesses I measured using offsets from accessible surfaces."
+      "caption": "The B trigger underside shows the ribs and recesses I measured using offsets from accessible surfaces.",
+      "section": "measurements"
     },
     {
       "path": "assets/images/wii-remote/drop-stress.jpg",
@@ -91,7 +96,8 @@
         }
       ],
       "alt": "Stress plot of the simplified Wii Remote shell with a color scale and a localized stress concentration.",
-      "caption": "The full color scale accompanies this von Mises stress plot for one modeled 2 m drop orientation."
+      "caption": "The full color scale accompanies this von Mises stress plot for one modeled 2 m drop orientation.",
+      "section": "drop-simulation"
     }
   ],
   "related": [

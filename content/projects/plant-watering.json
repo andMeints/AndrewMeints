@@ -15,19 +15,22 @@
       "heading": "Fitting the base to the printer",
       "paragraphs": [
         "We designed a system that waters a potted plant on a schedule. Its base had to support the pot and make room for the reservoir, pump and controls. The printer had a 6 × 6 in. build plate. I split the base into eight interlocking pieces so the team could print each piece and assemble the larger base afterward."
-      ]
+      ],
+      "id": "base-design"
     },
     {
       "heading": "Setting the amount of water",
       "paragraphs": [
         "I used the dial input to set the pump runtime at each scheduled watering. The user sets a dose by turning the dial, and the pump draws from the reservoir through the hose aimed above the grate. The dial changes how long the pump runs each time."
-      ]
+      ],
+      "id": "water-dose"
     },
     {
       "heading": "Taking the prototype to the showcase",
       "paragraphs": [
         "We assembled the printed base and integrated the reservoir, hose and controls into a working prototype. The project was selected for Ohio State’s Fundamentals of Engineering Design Showcase. The prototype demonstrated scheduled watering with a user-adjustable runtime."
-      ]
+      ],
+      "id": "assembled-prototype"
     }
   ],
   "figures": [
@@ -50,7 +53,8 @@
         }
       ],
       "alt": "Assembled watering prototype with a curved hose aimed over a pink grate on the reservoir base.",
-      "caption": "The assembled prototype keeps the hose aimed over the pot support and the reservoir under the base."
+      "caption": "The assembled prototype keeps the hose aimed over the pot support and the reservoir under the base.",
+      "section": "assembled-prototype"
     },
     {
       "path": "assets/images/plant-watering/concept-sketch.jpg",
@@ -71,7 +75,8 @@
         }
       ],
       "alt": "Annotated concept sketch of a potted plant on a stand with a flexible hose and reservoir.",
-      "caption": "The early sketch locates the hose, plant support and water reservoir."
+      "caption": "The early sketch locates the hose, plant support and water reservoir.",
+      "section": "base-design"
     },
     {
       "path": "assets/images/plant-watering/stand-model.jpg",
@@ -88,7 +93,8 @@
         }
       ],
       "alt": "Onshape model of the stand with its upright hose support and vented base.",
-      "caption": "The Onshape model shows how the support rises from the vented base to position the hose."
+      "caption": "The Onshape model shows how the support rises from the vented base to position the hose.",
+      "section": "base-design"
     }
   ],
   "related": [

@@ -135,15 +135,25 @@ def validate_content():
         sections = array(project["sections"], f"{slug} sections")
         if not sections:
             raise ValueError(f"{slug} needs a case study")
+        section_ids = set()
         for section in sections:
+            section_id = nonempty_text(section["id"], f"{slug} section ID")
+            if not SLUG.fullmatch(section_id) or section_id in section_ids:
+                raise ValueError(f"{slug} needs unique lowercase hyphenated section IDs")
+            section_ids.add(section_id)
             nonempty_text(section["heading"], f"{slug} heading")
             paragraphs = texts(section.get("paragraphs", []), f"{slug} paragraphs")
             steps = texts(section.get("steps", []), f"{slug} steps")
             if not paragraphs and not steps:
                 raise ValueError(f"{slug} has an empty case study section")
         figures = array(project["figures"], f"{slug} figures")
-        for figure in figures + ([project["cover"]] if "cover" in project else []):
+        for figure in figures:
             validate_figure(figure, f"assets/images/{slug}/", assets)
+            target_section = nonempty_text(figure.get("section"), f"{slug} figure section")
+            if target_section not in section_ids:
+                raise ValueError(f"{slug} figure refers to unknown section: {target_section!r}")
+        if "cover" in project:
+            validate_figure(project["cover"], f"assets/images/{slug}/", assets)
         for related in texts(project.get("related", []), f"{slug} related projects"):
             if related not in order or related == slug:
                 raise ValueError(f"{slug} has an invalid related project: {related!r}")
@@ -283,21 +293,27 @@ def home_contents(profile, projects, href, links):
 
 
 def case_contents(project, projects, href, links):
+    figures_by_section = {section["id"]: [] for section in project["sections"]}
+    for figure in project["figures"]:
+        figures_by_section[figure["section"]].append(figure)
+
     sections = []
+    first_image = True
     for section in project["sections"]:
         paragraphs = "".join(f"<p>{escape(paragraph)}</p>" for paragraph in section.get("paragraphs", []))
         steps = "".join(f"<li>{escape(step)}</li>" for step in section.get("steps", []))
         if steps:
             paragraphs += f"<ol>{steps}</ol>"
-        sections.append(f'<section class="case-section"><h2>{escape(section["heading"])}</h2>{paragraphs}</section>')
-    figures = project["figures"]
-    gallery = ""
-    if len(figures) > 1:
-        images = "".join(full_figure(figure, href, direct=True,
-                                     sizes="(min-width: 1280px) 530px, (min-width: 640px) 42vw, 86vw")
-                         for figure in figures[1:])
-        gallery = (f'<section class="case-section"><h2>Project images</h2>'
-                   f'<div class="supporting-figures">{images}</div></section>')
+        images = []
+        for figure in figures_by_section[section["id"]]:
+            images.append(full_figure(figure, href, immediate=first_image, direct=True,
+                                      sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"))
+            first_image = False
+        layout_class = "case-layout case-layout-with-figures" if images else "case-layout"
+        figures = f'<div class="supporting-figures">{"".join(images)}</div>' if images else ""
+        sections.append(f'<section class="case-section" id="case-{escape(section["id"])}">'
+                        f'<h2>{escape(section["heading"])}</h2><div class="{layout_class}">'
+                        f'<div class="case-copy">{paragraphs}</div>{figures}</div></section>')
 
     videos = []
     for video in project.get("videos", []):
@@ -344,9 +360,7 @@ def case_contents(project, projects, href, links):
                     f'<table class="evidence-table" aria-labelledby="evidence-heading">'
                     f'<thead><tr>{headers}</tr></thead><tbody>{rows}</tbody></table></section>')
     return render("case", **links, title=escape(project["title"]), takeaway=escape(project["takeaway"]),
-                  metadata=details, lead=full_figure(next(iter(figures), None), href, immediate=True, direct=True,
-                                   css="lead-figure", sizes="(min-width: 1044px) 960px, 92vw"),
-                  sections="".join(sections), gallery=gallery, videos=video_section, cad=cad_section,
+                  metadata=details, sections="".join(sections), videos=video_section, cad=cad_section,
                   related=related_html, evidence=evidence)
 
 

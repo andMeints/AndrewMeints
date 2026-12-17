@@ -15,7 +15,8 @@
       "heading": "The sensor could see a drop",
       "paragraphs": [
         "A top loader is a rigid holder that protects a sports card. I wanted to sort and count the holders my dad and I collect. The ultrasonic sensor could detect when a holder passed through an opening. It lacked the precision to measure thickness directly."
-      ]
+      ],
+      "id": "sensor"
     },
     {
       "heading": "I made the opening do the measuring",
@@ -27,13 +28,22 @@
         "Detect the holder with the ultrasonic sensor when it falls through.",
         "Show the holder size on the seven-segment display and add one to that size’s count on the LCD.",
         "Wait until the user removes the holder and the sensor sees a clear opening. Close the gate for the next holder."
+      ],
+      "id": "stepped-gate"
+    },
+    {
+      "id": "readout",
+      "heading": "Reading the result",
+      "paragraphs": [
+        "The seven-segment display shows the size of the holder that just passed through. The LCD keeps a running count for each of the six sizes."
       ]
     },
     {
       "heading": "Checking the prototype",
       "paragraphs": [
         "I tested holders of known sizes and recorded the actuator setting that let each one slide through. The gate waits for a clear opening so it can close without catching a holder or another object in its path. I calibrated this prototype for six known sizes."
-      ]
+      ],
+      "id": "prototype-check"
     }
   ],
   "figures": [
@@ -52,7 +62,8 @@
         }
       ],
       "alt": "Cardboard prototype on a table with guide rails, a gate actuator and two front display openings.",
-      "caption": "The working prototype guides the holder toward the actuator-controlled gate. The front openings hold the size display and the inventory LCD."
+      "caption": "The working prototype guides the holder toward the actuator-controlled gate. The front openings hold the size display and the inventory LCD.",
+      "section": "prototype-check"
     },
     {
       "path": "assets/images/top-loader-classifier/enclosure-cad.jpg",
@@ -69,7 +80,8 @@
         }
       ],
       "alt": "Isometric CAD rendering of the enclosure with two guide rails, an actuator plate and two display openings.",
-      "caption": "The enclosure model locates the sliding gate, guides and display openings."
+      "caption": "The enclosure model locates the sliding gate, guides and display openings.",
+      "section": "stepped-gate"
     },
     {
       "path": "assets/images/top-loader-classifier/linear-actuator.jpg",
@@ -86,7 +98,8 @@
         }
       ],
       "alt": "Slim linear actuator with a black motor housing and metal extension arm.",
-      "caption": "The linear actuator changes the width of the gate opening."
+      "caption": "The linear actuator changes the width of the gate opening.",
+      "section": "stepped-gate"
     },
     {
       "path": "assets/images/top-loader-classifier/ultrasonic-sensor.jpg",
@@ -103,7 +116,8 @@
         }
       ],
       "alt": "Blue ultrasonic sensor board with two round transducers.",
-      "caption": "The ultrasonic sensor detects a holder after it falls through the gate."
+      "caption": "The ultrasonic sensor detects a holder after it falls through the gate.",
+      "section": "sensor"
     },
     {
       "path": "assets/images/top-loader-classifier/display-electronics.jpg",
@@ -116,7 +130,8 @@
         }
       ],
       "alt": "Arduino wired to a breadboard with an LCD and a four-digit seven-segment display.",
-      "caption": "The LCD shows the running inventory. The seven-segment display shows the size of the latest holder."
+      "caption": "The LCD shows the running inventory. The seven-segment display shows the size of the latest holder.",
+      "section": "readout"
     }
   ],
   "cover": {

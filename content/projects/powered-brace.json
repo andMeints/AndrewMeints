@@ -14,19 +14,22 @@
       "heading": "Designing a modular connection",
       "paragraphs": [
         "The lab needed a powered knee-brace prototype that could be assembled independently or linked to a hip section. I designed the connectors for both configurations around the same motor, the RMD-X8 Pro. The bolt pattern on the motor set the position of the holes in the printed mounting rings."
-      ]
+      ],
+      "id": "modular-connection"
     },
     {
       "heading": "Checking how the links mate",
       "paragraphs": [
         "I assembled the knee and hip parts to check how each link fitted with its neighbors. In the linked configuration, the rings and links had to fit together while keeping the mounting holes aligned with the motor. The separate configuration used the same motor interface without the hip links."
-      ]
+      ],
+      "id": "fit-check"
     },
     {
       "heading": "Working at the bench",
       "paragraphs": [
         "I varied the infill, the internal structure of each print, and checked the parts for fit and strength during prototype work. I also tested brushless motors on the bench. These were mechanical assembly and bench checks on the prototypes."
-      ]
+      ],
+      "id": "bench-testing"
     }
   ],
   "figures": [
@@ -49,7 +52,8 @@
         }
       ],
       "alt": "White brace components shown as individual configurations and a longer linked hip-and-knee assembly.",
-      "caption": "The longer assembly links the knee and hip sections. The smaller configurations show the modular parts."
+      "caption": "The longer assembly links the knee and hip sections. The smaller configurations show the modular parts.",
+      "section": "fit-check"
     },
     {
       "path": "assets/images/powered-brace/motor-mounts.jpg",
@@ -70,7 +74,8 @@
         }
       ],
       "alt": "Printed links and circular motor-mounting rings shown from above.",
-      "caption": "The printed connector rings align with the motor’s fastener pattern."
+      "caption": "The printed connector rings align with the motor’s fastener pattern.",
+      "section": "modular-connection"
     }
   ],
   "related": [

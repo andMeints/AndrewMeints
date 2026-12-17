@@ -15,13 +15,15 @@
       "heading": "Remembering the current state",
       "paragraphs": [
         "I designed a circuit to display one digit at a time. A 555 timer produces the clock pulses. D flip-flops store the current state, which identifies the current step in the sequence. On each clock pulse, the logic moves to the next state and drives the seven-segment display."
-      ]
+      ],
+      "id": "clock-and-state"
     },
     {
       "heading": "Adding two controls",
       "paragraphs": [
         "One switch holds the current digit so the sequence can pause. The other returns the circuit to its starting state so it can restart from a known position. I simplified the logic, simulated the design in NI Multisim and used the simulated layout as a guide when wiring the physical breadboard."
-      ]
+      ],
+      "id": "hold-and-reset"
     }
   ],
   "figures": [
@@ -44,49 +46,48 @@
         }
       ],
       "alt": "Full bench photograph of the wired breadboard, the seven-segment display and the NI myDAQ.",
-      "caption": "The full bench photo shows the wired circuit, its display and the data acquisition hardware."
+      "caption": "The full bench photo shows the wired circuit, its display and the data acquisition hardware.",
+      "section": "hold-and-reset"
     },
     {
-      "path": "assets/images/seven-segment/multisim-schematic.jpg",
-      "width": 1400,
-      "height": 1396,
+      "path": "assets/images/seven-segment/multisim-clock-detail.jpg",
+      "width": 1135,
+      "height": 332,
       "variants": [
         {
-          "path": "assets/images/seven-segment/multisim-schematic-480.webp",
+          "path": "assets/images/seven-segment/multisim-clock-detail-480.webp",
           "width": 480
         },
         {
-          "path": "assets/images/seven-segment/multisim-schematic-800.webp",
+          "path": "assets/images/seven-segment/multisim-clock-detail-800.webp",
           "width": 800
         },
         {
-          "path": "assets/images/seven-segment/multisim-schematic-1400.webp",
-          "width": 1400
+          "path": "assets/images/seven-segment/multisim-clock-detail-1135.webp",
+          "width": 1135
         }
       ],
-      "alt": "NI Multisim schematic showing the timer, flip-flops, logic gates and display. A portion of the output wiring is masked.",
-      "caption": "The NI Multisim schematic shows how the 555 timer, flip-flops and display connect. Output logic that could reveal the original sequence is masked."
+      "alt": "NI Multisim detail of the 555 timer at left and three D flip-flops at right.",
+      "caption": "This excerpt from the NI Multisim schematic shows the 555 timer and the three D flip-flops that store the current state.",
+      "section": "clock-and-state"
     },
     {
-      "path": "assets/images/seven-segment/breadboard-layout.jpg",
-      "width": 1400,
-      "height": 1484,
+      "path": "assets/images/seven-segment/simulated-breadboard-detail.jpg",
+      "width": 680,
+      "height": 448,
       "variants": [
         {
-          "path": "assets/images/seven-segment/breadboard-layout-480.webp",
+          "path": "assets/images/seven-segment/simulated-breadboard-detail-480.webp",
           "width": 480
         },
         {
-          "path": "assets/images/seven-segment/breadboard-layout-800.webp",
-          "width": 800
-        },
-        {
-          "path": "assets/images/seven-segment/breadboard-layout-1400.webp",
-          "width": 1400
+          "path": "assets/images/seven-segment/simulated-breadboard-detail-680.webp",
+          "width": 680
         }
       ],
-      "alt": "Simulated breadboard layout with three rows of components and wiring. A portion of the output wiring is masked.",
-      "caption": "The simulated breadboard layout helped place the components and route the wiring. The sequence-specific output connections are masked."
+      "alt": "Detail of the simulated breadboard showing the power supply, a 555 timer and two 74HC74 packages.",
+      "caption": "This excerpt from the simulated breadboard shows the power connections, timer and flip-flop chips used to plan the physical wiring.",
+      "section": "clock-and-state"
     }
   ],
   "related": [
