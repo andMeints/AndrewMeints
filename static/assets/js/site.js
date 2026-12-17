@@ -10,34 +10,57 @@ if (header && "ResizeObserver" in window) {
 }
 
 if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      entry.target.classList.toggle("is-dimmed", !entry.isIntersecting);
+  const sections = document.querySelectorAll(".intro, .skills, .entry, .case-section, .project-hero");
+  let observer;
+  let bandTop;
+  let bandBottom;
+  let lastScroll = window.scrollY;
+  let scrollFrame = 0;
+
+  function updateFade(section, bounds) {
+    if (bounds.bottom < bandTop) {
+      section.dataset.fadeEdge = "top";
+    } else if (bounds.top > bandBottom) {
+      section.dataset.fadeEdge = "bottom";
+    } else {
+      delete section.dataset.fadeEdge;
     }
-  }, { rootMargin: "-40px 0px -48px 0px" });
-
-  for (const section of document.querySelectorAll(".skills, .entry, .case-section, .lead-figure")) {
-    section.classList.add("scroll-fade");
-    observer.observe(section);
   }
-}
 
-for (const card of document.querySelectorAll("[data-youtube]")) {
-  const actions = card.querySelector(".video-actions");
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "button";
-  button.textContent = "Load video player";
-  button.addEventListener("click", () => {
-    const frame = document.createElement("iframe");
-    frame.className = "video-frame";
-    frame.title = card.querySelector("h3").textContent;
-    frame.src = "https://www.youtube-nocookie.com/embed/" + card.dataset.youtube;
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    card.append(frame);
-    button.remove();
-    frame.focus();
-  }, { once: true });
-  actions.prepend(button);
+  function observeReadingBand() {
+    const height = document.documentElement.clientHeight;
+    const edge = Math.round(Math.min(140, height * 0.18));
+    const stickyHeight = header ? header.getBoundingClientRect().height : 0;
+    bandTop = Math.round(Math.min(stickyHeight + edge, height * 0.53));
+    bandBottom = height - edge;
+
+    observer?.disconnect();
+    observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        updateFade(entry.target, entry.boundingClientRect);
+      }
+    }, { rootMargin: `-${bandTop}px 0px -${edge}px 0px` });
+
+    for (const section of sections) {
+      section.classList.add("scroll-fade");
+      observer.observe(section);
+    }
+  }
+
+  observeReadingBand();
+  window.addEventListener("resize", observeReadingBand);
+
+  window.addEventListener("scroll", () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      scrollFrame = 0;
+      const delta = Math.abs(window.scrollY - lastScroll);
+      lastScroll = window.scrollY;
+      if (delta < bandBottom - bandTop) return;
+
+      // A scroll jump can skip the entire band without firing the observer.
+      const positions = Array.from(sections, section => [section, section.getBoundingClientRect()]);
+      for (const [section, bounds] of positions) updateFade(section, bounds);
+    });
+  }, { passive: true });
 }

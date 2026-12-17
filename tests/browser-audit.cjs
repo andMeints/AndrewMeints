@@ -183,7 +183,21 @@ const keyboard = async (page, where) => {
     sequence.some(el => /r.sum./i.test(el.text)), 'keyboard focus missed all résumé links', where);
   report.checks.push({...where, check:'keyboard', first, headerOrder, sequence});
 };
-const desktopHeadless = (browser, options = {}) => browser.newPage(options);
+const expectedVideoEmbeds = new Set([
+  'https://www.youtube-nocookie.com/embed/4KROFte17G0',
+  'https://www.youtube-nocookie.com/embed/2XNoPTdFNJ8',
+]);
+
+async function desktopHeadless(browser, options = {}) {
+  const page = await browser.newPage(options);
+  await page.context().route(url => expectedVideoEmbeds.has(url.href), route =>
+    route.fulfill({
+      status: 200,
+      contentType: 'text/html',
+      body: '<!doctype html><title>Offline QA video fixture</title>',
+    }));
+  return page;
+}
 
 async function run() {
   let origin;
@@ -234,7 +248,10 @@ async function run() {
       }
     });
     page.on('request', req => {
-      if (req.url().startsWith('http') && !req.url().startsWith(origin + '/')) pageErrors.push('remote request ' + req.url());
+      const url = req.url();
+      if (url.startsWith('http') && !url.startsWith(origin + '/') && !expectedVideoEmbeds.has(url)) {
+        pageErrors.push('remote request ' + url);
+      }
     });
     const titleSet = new Set();
     if (useProductionServer && prefix !== '/') {

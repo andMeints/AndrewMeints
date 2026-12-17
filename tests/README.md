@@ -23,3 +23,5 @@ To test an installed browser, pass `chrome` or `edge` in place of `chromium`. Se
 For a root-path run, regenerate using `python scripts/build.py --preview --base /`, pass `/` as the third argument to the audit script and use a separate report directory. Restore the prefixed build after testing. The audit captures available engine versions, route and viewport outcomes, screenshot evidence, and Chromium performance measurements. Check full browser zoom and physical devices separately where available.
 
 The report distinguishes WebKit’s native Tab traversal from programmatic focus and Enter activation when its headless keyboard defaults skip links.
+
+The route and performance matrix substitutes a local response for the two exact, expected YouTube embeds. Verify real remote video playback separately in an isolated browser.
