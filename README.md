@@ -1,2 +1,41 @@
 # AndrewMeints
- Personal Engineering Portfolio Website
+Personal Engineering Portfolio Website
+
+## Preview locally
+
+Use Python 3.10 or later. The build and link check use the standard library.
+
+Place the private review assets in the sibling `ReviewAssets/assets/` directory. The required résumé is `ReviewAssets/assets/andrew-meints-resume.pdf`. Place reviewed image derivatives under `ReviewAssets/assets/images/<slug>/`, matching the paths in each case record. Keep source documents and QA evidence in the sibling `PrivateSources` and `QA` folders.
+
+```powershell
+python scripts/build.py --preview --base /AndrewMeints/
+python scripts/check.py --root .preview/AndrewMeints
+python scripts/serve.py
+```
+
+Open [the local portfolio](http://127.0.0.1:8000/AndrewMeints/). Run the server from the checkout in a dedicated terminal. Stop it with Ctrl+C. Serve only the generated preview on loopback.
+
+The local server also serves the portfolio’s custom recovery page on unknown URLs. For basic browsing with the stock Python server, use `python -m http.server 8000 --bind 127.0.0.1 --directory .preview`.
+
+To test root hosting, build with `--base /`, run the checker with `--base /`, and run `python scripts/serve.py --base / --port 8001`. Rebuild with `--base /AndrewMeints/` to return to the normal preview path.
+
+## Edit the site
+
+Update `content/profile.json` for the introduction, skills, project order and contact details. Edit `content/projects/<slug>.json` for case studies. The figures use JPEG or PNG fallbacks, width and height in pixels, descriptive alt text, captions and an optional list of WebP variants. Add reviewed figures to the sibling asset folder before building. Shared markup lives in `templates/` and the stylesheet in `static/assets/css/site.css`.
+
+Build into the generated preview directory to check changes. Keep the résumé, original source files, QA results and private derivatives out of Git.
+
+## Browser checks
+
+See [the browser-test instructions](tests/README.md) for the responsive matrix and private QA reports.
+
+## Release after approval
+
+Use only assets cleared by Andrew. Stage reviewed web derivatives and the approved résumé at the declared paths under `static/assets/`. The release builder reads assets from that directory. Verify the repository and Pages base with Andrew before generation and deployment.
+
+```powershell
+python scripts/build.py --release --base /AndrewMeints/
+python scripts/check.py --root docs
+```
+
+Inspect the exact deployment output locally before enabling GitHub Pages from `main /docs`. Publishing, changing visibility and pushing require approval from Andrew.

@@ -1,0 +1,41 @@
+{
+  "name": "Andrew Meints",
+  "education": "Mechanical Engineering · The Ohio State University · Expected May 2027",
+  "introduction": "I’m a mechanical engineering student from Chicago. I like figuring out how parts fit together and testing what I build. My dad and I collect sports cards, which gave me a reason to build a machine that identifies and counts six sizes of card holders.",
+  "email": "meints.4@osu.edu",
+  "linkedin": "https://www.linkedin.com/in/andrew-meints/",
+  "resume": "assets/andrew-meints-resume.pdf",
+  "project_order": [
+    "top-loader-classifier",
+    "wii-remote",
+    "cnc-machining",
+    "powered-brace",
+    "plant-watering",
+    "motor-stand",
+    "lidar-occupancy",
+    "seven-segment",
+    "matlab-connect-four"
+  ],
+  "skills": [
+    {
+      "title": "CAD and drawings",
+      "details": "SOLIDWORKS, CSWA earned December 2026, Fusion 360, Onshape, GD&T",
+      "project": "wii-remote"
+    },
+    {
+      "title": "Manufacturing",
+      "details": "SolidCAM, CNC milling, RenShape, aluminum, 3D printing",
+      "project": "cnc-machining"
+    },
+    {
+      "title": "Programming and controls",
+      "details": "Python, SQL, MATLAB, Simulink, Arduino",
+      "project": "plant-watering"
+    },
+    {
+      "title": "Electronics and testing",
+      "details": "NI Multisim, breadboarding, soldering, sensor calibration",
+      "project": "top-loader-classifier"
+    }
+  ]
+}

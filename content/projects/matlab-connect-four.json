@@ -1,0 +1,50 @@
+{
+  "slug": "matlab-connect-four",
+  "title": "Connect 4 in MATLAB",
+  "takeaway": "I built the player interface and made each valid move land in the lowest open row.",
+  "role": "Player interface and placement logic",
+  "context": "Four-person team",
+  "tools": [
+    "MATLAB"
+  ],
+  "sections": [
+    {
+      "heading": "Turning a column choice into a move",
+      "paragraphs": [
+        "I built the player interface and chip-placement logic for our team’s MATLAB project. On a turn, the player chooses a column. My code finds the lowest empty row there, places the piece and updates the board. If the column already has a piece at the bottom, the next piece lands directly above it."
+      ]
+    },
+    {
+      "heading": "Keeping the same player on an invalid move",
+      "paragraphs": [
+        "I added input checks so an invalid column choice prompts the same player to try again. Once a choice is accepted, the interface displays the updated board and prompts the next player. The screenshot shows a game in progress, with red and yellow pieces stacked in their columns."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/images/matlab-connect-four/game-board.jpg",
+      "width": 1400,
+      "height": 1088,
+      "variants": [
+        {
+          "path": "assets/images/matlab-connect-four/game-board-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/matlab-connect-four/game-board-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/matlab-connect-four/game-board-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "MATLAB game window with red and yellow chips stacked on a blue board and Player 2’s Turn above it.",
+      "caption": "The game window shows the current player and where the chips landed after each accepted move."
+    }
+  ],
+  "related": [
+    "plant-watering"
+  ]
+}

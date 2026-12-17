@@ -1,0 +1,14 @@
+.preview/
+.AndrewMeints-build/
+.docs-build/
+__pycache__/
+.venv/
+node_modules/
+playwright-report/
+test-results/
+PrivateSources/
+ReviewAssets/
+QA/
+IMPLEMENTATION.md
+*.pdf
+!docs/assets/andrew-meints-resume.pdf

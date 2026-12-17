@@ -1,0 +1,79 @@
+{
+  "slug": "lidar-occupancy",
+  "title": "LiDAR Room Occupancy Detection",
+  "takeaway": "I compared live range scans with an initial room scan to look for someone entering the scanned area.",
+  "role": "Detection code and live plotting",
+  "context": "DePaul University research lab",
+  "tools": [
+    "Python",
+    "Matplotlib",
+    "YD-LiDAR"
+  ],
+  "sections": [
+    {
+      "heading": "Establishing a baseline",
+      "paragraphs": [
+        "The lab was exploring ways to detect a fall without cameras or wearable sensors. My part was room occupancy using a rotating YD-LiDAR, which measures distance at successive angles. I recorded an initial scan as a reference and compared new range readings with that baseline in Python."
+      ]
+    },
+    {
+      "heading": "Inspecting changes as the scanner runs",
+      "paragraphs": [
+        "I used a live polar plot to put the initial and latest scans on the same axes. Angle around the circle shows the scanner direction. Distance from the center shows the measured range. The blue trace is the reference, and the dashed orange trace is the latest scan. Updating the plot during collection let me inspect where returns changed as the detection code ran."
+      ]
+    },
+    {
+      "heading": "Scope of the occupancy work",
+      "paragraphs": [
+        "My code addressed whether a person entered the scanned area. The wider lab effort investigated fall detection. The example image shows the plotting interface with overlapping traces, so it illustrates how the scans are displayed."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/images/lidar-occupancy/yd-lidar-scanner.jpg",
+      "width": 1400,
+      "height": 1094,
+      "variants": [
+        {
+          "path": "assets/images/lidar-occupancy/yd-lidar-scanner-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/lidar-occupancy/yd-lidar-scanner-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/lidar-occupancy/yd-lidar-scanner-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Blue rotating YD-LiDAR unit with its base and motor visible.",
+      "caption": "The rotating scanner measures distances around the room at successive angles."
+    },
+    {
+      "path": "assets/images/lidar-occupancy/polar-plot.jpg",
+      "width": 1400,
+      "height": 1339,
+      "variants": [
+        {
+          "path": "assets/images/lidar-occupancy/polar-plot-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/lidar-occupancy/polar-plot-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/lidar-occupancy/polar-plot-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Polar plot with angle and range scales and a legend for the initial scan and latest scan.",
+      "caption": "The plot overlays an initial scan in blue and the most recent scan in dashed orange. The traces overlap near the center in this screenshot."
+    }
+  ],
+  "related": [
+    "seven-segment"
+  ]
+}

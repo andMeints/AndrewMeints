@@ -1,0 +1,52 @@
+{
+  "slug": "motor-stand",
+  "title": "RMD-X8 Pro Motor Stand",
+  "takeaway": "I designed a bench fixture so the lab could test the brace motor independently of the wearable assembly.",
+  "role": "Test fixture design",
+  "context": "DePaul University research lab",
+  "tools": [
+    "Fusion 360",
+    "3D printing",
+    "RMD-X8 Pro"
+  ],
+  "sections": [
+    {
+      "heading": "Holding the motor steady",
+      "paragraphs": [
+        "The DePaul lab needed to exercise the RMD-X8 Pro while working on the knee-brace software. I designed a 3D-printed fixture with a flat plate for bench mounting and a curved flange that follows the shape of the motor housing."
+      ]
+    },
+    {
+      "heading": "Leaving room to remove the motor",
+      "paragraphs": [
+        "I placed the mounting holes along the flange to line up with the motor fasteners. The open side leaves a path to slide the motor into position and remove it again. Mounted on the workbench, the motor could run separately from the wearable brace so the lab could use the same setup for software checks and other bench experiments."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/images/motor-stand/fixture.jpg",
+      "width": 1400,
+      "height": 1144,
+      "variants": [
+        {
+          "path": "assets/images/motor-stand/fixture-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/motor-stand/fixture-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/motor-stand/fixture-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "White fixture with a flat mounting plate, curved flange and open side.",
+      "caption": "The flange follows the motor housing, with fastener holes along the curve and an opening for motor removal."
+    }
+  ],
+  "related": [
+    "powered-brace"
+  ]
+}

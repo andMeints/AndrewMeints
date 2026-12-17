@@ -1,0 +1,102 @@
+{
+  "slug": "cnc-machining",
+  "title": "CNC Machining from CAD Models",
+  "takeaway": "I generated toolpaths for two RenShape blocks and an aluminum part with curved surfaces.",
+  "role": "CAD modeling and machining",
+  "context": "CAD and manufacturing coursework",
+  "tools": [
+    "SOLIDWORKS",
+    "SolidCAM",
+    "CNC milling",
+    "RenShape",
+    "Aluminum"
+  ],
+  "sections": [
+    {
+      "heading": "Taking three parts from CAD to the mill",
+      "paragraphs": [
+        "I modeled the three parts in SOLIDWORKS, created toolpaths in SolidCAM and generated the G-code the mill used to move the cutter. The shapes called for different operations, from drilling and engraving RenShape to cutting two curved surfaces in aluminum."
+      ]
+    },
+    {
+      "heading": "Machining across two faces",
+      "paragraphs": [
+        "On the first RenShape block, I milled the circular pocket around the raised cross and drilled the four corner holes. Then I machined a second face to engrave my initials. Working across adjoining faces meant the same model had to define features cut from two directions. The second RenShape part has a slot and a recessed Ohio State Block O."
+      ]
+    },
+    {
+      "heading": "Changing depth along a contour",
+      "paragraphs": [
+        "The aluminum part has a flat pocket floor and two raised surfaces that curve above it. I programmed the toolpath in SolidCAM to change cutting depth along each contour. The finished part shows the pocket floor and the two raised forms, with cutter traces visible around them."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/images/cnc-machining/circular-pocket.jpg",
+      "width": 1400,
+      "height": 1050,
+      "variants": [
+        {
+          "path": "assets/images/cnc-machining/circular-pocket-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/cnc-machining/circular-pocket-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/cnc-machining/circular-pocket-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Machined RenShape block with a circular pocket around a raised cross and engraved initials on the front face.",
+      "caption": "The first RenShape part combines a milled pocket, a raised cross and engraving on a second face."
+    },
+    {
+      "path": "assets/images/cnc-machining/block-o.jpg",
+      "width": 1400,
+      "height": 1050,
+      "variants": [
+        {
+          "path": "assets/images/cnc-machining/block-o-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/cnc-machining/block-o-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/cnc-machining/block-o-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "RenShape block with a milled slot and recessed Block O on adjoining faces.",
+      "caption": "The second RenShape part has a slot and a recessed Block O."
+    },
+    {
+      "path": "assets/images/cnc-machining/aluminum-contours.jpg",
+      "width": 1400,
+      "height": 1050,
+      "variants": [
+        {
+          "path": "assets/images/cnc-machining/aluminum-contours-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/cnc-machining/aluminum-contours-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/cnc-machining/aluminum-contours-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Milled aluminum pocket with two raised curved surfaces and visible toolpath traces.",
+      "caption": "The aluminum part combines a flat pocket floor with two raised, curved surfaces."
+    }
+  ],
+  "related": [
+    "wii-remote"
+  ]
+}

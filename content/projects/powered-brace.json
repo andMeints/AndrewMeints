@@ -1,0 +1,79 @@
+{
+  "slug": "powered-brace",
+  "title": "Motorized Knee and Hip Brace",
+  "takeaway": "I designed connectors that let a powered knee brace mount on its own or link to a hip brace.",
+  "role": "Connector design and assembly",
+  "context": "DePaul University research lab",
+  "tools": [
+    "Fusion 360",
+    "3D printing",
+    "RMD-X8 Pro"
+  ],
+  "sections": [
+    {
+      "heading": "Designing a modular connection",
+      "paragraphs": [
+        "The lab needed a powered knee-brace prototype that could be assembled independently or linked to a hip section. I designed the connectors for both configurations around the same motor, the RMD-X8 Pro. The bolt pattern on the motor set the position of the holes in the printed mounting rings."
+      ]
+    },
+    {
+      "heading": "Checking how the links mate",
+      "paragraphs": [
+        "I assembled the knee and hip parts to check how each link fitted with its neighbors. In the linked configuration, the rings and links had to fit together while keeping the mounting holes aligned with the motor. The separate configuration used the same motor interface without the hip links."
+      ]
+    },
+    {
+      "heading": "Working at the bench",
+      "paragraphs": [
+        "I varied the infill, the internal structure of each print, and checked the parts for fit and strength during prototype work. I also tested brushless motors on the bench. These were mechanical assembly and bench checks on the prototypes."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/images/powered-brace/brace-assembly.jpg",
+      "width": 1400,
+      "height": 1066,
+      "variants": [
+        {
+          "path": "assets/images/powered-brace/brace-assembly-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/powered-brace/brace-assembly-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/powered-brace/brace-assembly-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "White brace components shown as individual configurations and a longer linked hip-and-knee assembly.",
+      "caption": "The longer assembly links the knee and hip sections. The smaller configurations show the modular parts."
+    },
+    {
+      "path": "assets/images/powered-brace/motor-mounts.jpg",
+      "width": 1400,
+      "height": 1215,
+      "variants": [
+        {
+          "path": "assets/images/powered-brace/motor-mounts-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/powered-brace/motor-mounts-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/powered-brace/motor-mounts-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Printed links and circular motor-mounting rings shown from above.",
+      "caption": "The printed connector rings align with the motor’s fastener pattern."
+    }
+  ],
+  "related": [
+    "motor-stand"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "slug": "plant-watering",
+  "title": "Automated Plant Watering System",
+  "takeaway": "I split the base into eight printable pieces and used a dial to control how long the pump runs.",
+  "role": "Base design and pump controls",
+  "context": "Four-person team",
+  "tools": [
+    "Onshape",
+    "MATLAB",
+    "Arduino",
+    "3D printing"
+  ],
+  "sections": [
+    {
+      "heading": "Fitting the base to the printer",
+      "paragraphs": [
+        "We designed a system that waters a potted plant on a schedule. Its base had to support the pot and make room for the reservoir, pump and controls. The printer had a 6 × 6 in. build plate. I split the base into eight interlocking pieces so the team could print each piece and assemble the larger base afterward."
+      ]
+    },
+    {
+      "heading": "Setting the amount of water",
+      "paragraphs": [
+        "I used the dial input to set the pump runtime at each scheduled watering. The user sets a dose by turning the dial, and the pump draws from the reservoir through the hose aimed above the grate. The dial changes how long the pump runs each time."
+      ]
+    },
+    {
+      "heading": "Taking the prototype to the showcase",
+      "paragraphs": [
+        "We assembled the printed base and integrated the reservoir, hose and controls into a working prototype. The project was selected for Ohio State’s Fundamentals of Engineering Design Showcase. The prototype demonstrated scheduled watering with a user-adjustable runtime."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/images/plant-watering/assembled-watering.jpg",
+      "width": 1200,
+      "height": 1600,
+      "variants": [
+        {
+          "path": "assets/images/plant-watering/assembled-watering-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/plant-watering/assembled-watering-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/plant-watering/assembled-watering-1200.webp",
+          "width": 1200
+        }
+      ],
+      "alt": "Assembled watering prototype with a curved hose aimed over a pink grate on the reservoir base.",
+      "caption": "The assembled prototype keeps the hose aimed over the pot support and the reservoir under the base."
+    },
+    {
+      "path": "assets/images/plant-watering/concept-sketch.jpg",
+      "width": 1400,
+      "height": 1185,
+      "variants": [
+        {
+          "path": "assets/images/plant-watering/concept-sketch-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/plant-watering/concept-sketch-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/plant-watering/concept-sketch-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Annotated concept sketch of a potted plant on a stand with a flexible hose and reservoir.",
+      "caption": "The early sketch locates the hose, plant support and water reservoir."
+    },
+    {
+      "path": "assets/images/plant-watering/stand-model.jpg",
+      "width": 730,
+      "height": 1600,
+      "variants": [
+        {
+          "path": "assets/images/plant-watering/stand-model-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/plant-watering/stand-model-730.webp",
+          "width": 730
+        }
+      ],
+      "alt": "Onshape model of the stand with its upright hose support and vented base.",
+      "caption": "The Onshape model shows how the support rises from the vented base to position the hose."
+    }
+  ],
+  "related": [
+    "top-loader-classifier"
+  ],
+  "date": "Spring 2024"
+}

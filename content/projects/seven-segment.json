@@ -1,0 +1,74 @@
+{
+  "slug": "seven-segment",
+  "title": "Seven-Segment State Machine",
+  "takeaway": "I simulated and wired a clocked display that advances through a sequence and supports pause and reset.",
+  "role": "Logic design and wiring",
+  "context": "Digital electronics coursework",
+  "tools": [
+    "NI Multisim",
+    "555 timer",
+    "D flip-flops",
+    "Breadboard"
+  ],
+  "sections": [
+    {
+      "heading": "Remembering the current state",
+      "paragraphs": [
+        "I designed a circuit to display one digit at a time. A 555 timer produces the clock pulses. D flip-flops store the current state, which identifies the current step in the sequence. On each clock pulse, the logic moves to the next state and drives the seven-segment display."
+      ]
+    },
+    {
+      "heading": "Adding two controls",
+      "paragraphs": [
+        "One switch holds the current digit so the sequence can pause. The other returns the circuit to its starting state so it can restart from a known position. I simplified the logic, simulated the design in NI Multisim and used the simulated layout as a guide when wiring the physical breadboard."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/images/seven-segment/physical-breadboard.jpg",
+      "width": 1238,
+      "height": 1600,
+      "variants": [
+        {
+          "path": "assets/images/seven-segment/physical-breadboard-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/seven-segment/physical-breadboard-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/seven-segment/physical-breadboard-1238.webp",
+          "width": 1238
+        }
+      ],
+      "alt": "Physical breadboard with integrated circuits and colored jumper wires.",
+      "caption": "I transferred the logic to a physical breadboard with integrated circuits and jumper wires."
+    },
+    {
+      "path": "assets/images/seven-segment/multisim-detail.jpg",
+      "width": 1400,
+      "height": 556,
+      "variants": [
+        {
+          "path": "assets/images/seven-segment/multisim-detail-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/seven-segment/multisim-detail-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/seven-segment/multisim-detail-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Upper portion of a Multisim breadboard layout showing the clock and input wiring.",
+      "caption": "Detail of the simulated wiring used to plan the breadboard build."
+    }
+  ],
+  "related": [
+    "top-loader-classifier"
+  ]
+}
