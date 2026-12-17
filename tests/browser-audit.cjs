@@ -128,12 +128,27 @@ const contrastAudit = page => page.evaluate(() => {
 });
 const keyboard = async (page, where) => {
   await page.keyboard.press('Tab');
-  const first = await page.evaluate(() => {
+  const focusDetails = () => page.evaluate(() => {
     const target = document.activeElement;
     const style = getComputedStyle(target);
     const bounds = target.getBoundingClientRect();
     return {hash:target.hash, outline:style.outlineStyle, visibility:style.visibility, top:bounds.top};
   });
+  let first = await focusDetails();
+  if (engine === 'webkit' && !first.hash) {
+    // Windows Playwright WebKit does not use its browser's full keyboard
+    // access setting by default. Check focused link behavior independently.
+    await page.getByRole('link', {name:'Skip to content', exact:true}).focus();
+    first = await focusDetails();
+    expectIt(first.hash && first.outline !== 'none' && first.visibility === 'visible' && first.top >= 0,
+      'focused skip link should be visible with an outline', {...where, first});
+    await page.keyboard.press('Enter');
+    const skipActivated = (await page.evaluate(() => location.hash)) === first.hash;
+    expectIt(skipActivated, 'keyboard Enter failed to activate focused skip link', where);
+    report.checks.push({...where, check:'keyboard', first, skipActivated,
+      limitation:'default Windows WebKit did not Tab to links; focus and keyboard activation checked independently'});
+    return;
+  }
   expectIt(first.hash && first.outline !== 'none' && first.visibility === 'visible' && first.top >= 0,
     'first Tab should make the skip link visible with a focus outline', {...where, first});
   const headerOrder = [];
@@ -211,7 +226,8 @@ async function run() {
     });
     page.on('requestfailed', req => {
       const detail = req.failure()?.errorText;
-      if (detail === 'net::ERR_ABORTED' && req.resourceType() === 'image' && req.url().startsWith(origin + '/')) {
+      const canceled = new Set(['net::ERR_ABORTED', 'Load request cancelled', 'NS_BINDING_ABORTED']);
+      if (canceled.has(detail) && req.resourceType() === 'image' && req.url().startsWith(origin + '/')) {
         supersededResponsiveSources.add(req.url());
       } else {
         pageErrors.push(req.url() + ' ' + detail);
