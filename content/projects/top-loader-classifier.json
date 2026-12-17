@@ -159,5 +159,9 @@
       "title": "Top loader classifier demonstration",
       "youtube_id": "4KROFte17G0"
     }
-  ]
+  ],
+  "hero": {
+    "path": "assets/images/top-loader-classifier/prototype.jpg",
+    "repeat_in_section": false
+  }
 }

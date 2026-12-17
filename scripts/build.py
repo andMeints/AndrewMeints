@@ -154,6 +154,13 @@ def validate_content():
                 raise ValueError(f"{slug} figure refers to unknown section: {target_section!r}")
         if "cover" in project:
             validate_figure(project["cover"], f"assets/images/{slug}/", assets)
+        if "hero" in project:
+            hero = project["hero"]
+            hero_path = nonempty_text(hero["path"], f"{slug} opening figure path")
+            if sum(figure["path"] == hero_path for figure in figures) != 1:
+                raise ValueError(f"{slug} opening figure must reference exactly one case figure")
+            if type(hero.get("repeat_in_section", False)) is not bool:
+                raise ValueError(f"{slug} opening figure repeat_in_section must be a boolean")
         for related in texts(project.get("related", []), f"{slug} related projects"):
             if related not in order or related == slug:
                 raise ValueError(f"{slug} has an invalid related project: {related!r}")
@@ -293,12 +300,19 @@ def home_contents(profile, projects, href, links):
 
 
 def case_contents(project, projects, href, links):
+    hero_settings = project.get("hero", {})
+    hero_path = hero_settings.get("path")
+    hero = next((figure for figure in project["figures"] if figure["path"] == hero_path), None)
+    opening_figure = full_figure(hero, href, immediate=True, direct=True, css="project-hero",
+                                 sizes="(min-width: 1320px) 1220px, 92vw")
+
     figures_by_section = {section["id"]: [] for section in project["sections"]}
     for figure in project["figures"]:
-        figures_by_section[figure["section"]].append(figure)
+        if figure is not hero or hero_settings.get("repeat_in_section", False):
+            figures_by_section[figure["section"]].append(figure)
 
     sections = []
-    first_image = True
+    first_image = hero is None
     for section in project["sections"]:
         paragraphs = "".join(f"<p>{escape(paragraph)}</p>" for paragraph in section.get("paragraphs", []))
         steps = "".join(f"<li>{escape(step)}</li>" for step in section.get("steps", []))
@@ -320,7 +334,11 @@ def case_contents(project, projects, href, links):
         title = escape(video["title"])
         video_id = video["youtube_id"]
         credit = f'<p class="video-credit">{escape(video["credit"])}</p>' if "credit" in video else ""
-        videos.append(f'<div class="video-card" data-youtube="{video_id}"><h3>{title}</h3>{credit}'
+        videos.append(f'<div class="video-card"><h3>{title}</h3>{credit}'
+                      f'<iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/{video_id}" '
+                      f'title="{title}" width="560" height="315" loading="lazy" '
+                      'referrerpolicy="strict-origin-when-cross-origin" '
+                      'allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
                       f'<div class="video-actions"><a href="https://youtu.be/{video_id}">Watch on YouTube</a></div>'
                       '</div>')
     video_section = ""
@@ -360,7 +378,8 @@ def case_contents(project, projects, href, links):
                     f'<table class="evidence-table" aria-labelledby="evidence-heading">'
                     f'<thead><tr>{headers}</tr></thead><tbody>{rows}</tbody></table></section>')
     return render("case", **links, title=escape(project["title"]), takeaway=escape(project["takeaway"]),
-                  metadata=details, sections="".join(sections), videos=video_section, cad=cad_section,
+                  metadata=details, opening_figure=opening_figure, sections="".join(sections),
+                  videos=video_section, cad=cad_section,
                   related=related_html, evidence=evidence)
 
 

@@ -100,5 +100,9 @@
   "related": [
     "top-loader-classifier"
   ],
-  "date": "Spring 2024"
+  "date": "Spring 2024",
+  "hero": {
+    "path": "assets/images/plant-watering/assembled-watering.jpg",
+    "repeat_in_section": true
+  }
 }
