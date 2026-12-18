@@ -382,8 +382,13 @@ figcaption { margin-top: .52rem; color: var(--secondary); font-size: .9rem; }
 
 @media (max-width: 639px) {
   .header-links { width: 100%; gap: 0 .95rem; }
-  .intro { margin-block-start: 1.65rem; }
+  .intro { margin-block-start: .9rem; }
+  .intro-copy { padding: 1rem; }
   .intro h1 { max-width: none; font-size: clamp(2.5rem, 8.3vw, 3.25rem); }
+  .intro .education { margin-top: .75rem; font-size: .78rem; }
+  .intro .lede { margin-top: .8rem; font-size: 1rem; line-height: 1.47; }
+  .intro .actions { gap: .5rem; margin-top: 1rem; }
+  .intro .actions a, .intro .actions a:last-child { padding-inline: .7rem; font-size: .9rem; }
   .portrait { width: min(100%, 19rem); }
 }
 
