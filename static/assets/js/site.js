@@ -9,88 +9,114 @@ if (header && "ResizeObserver" in window) {
   syncHeader();
 }
 
-const revealMotion = window.matchMedia(
+const scrollMotion = window.matchMedia(
   "(prefers-reduced-motion: no-preference) and (forced-colors: none) and (prefers-contrast: no-preference)"
 );
+const fadeBlocks = Array.from(document.querySelectorAll([
+  ".skills > h2",
+  ".skills-grid > div",
+  "#projects > h2",
+  ".entry",
+  ".case-section > h2",
+  ".case-copy",
+  ".project-hero",
+  ".supporting-figures > .figure",
+  ".case-section > p",
+  ".case-section > ul",
+  ".evidence-table",
+].join(", ")));
 
-if (revealMotion.matches) {
-  const sections = document.querySelectorAll(".skills, #projects > h2, .entry, .project-hero, .case-section");
-  const pending = new Set();
-  let scrollFrame = 0;
+let scrollFrame = 0;
+let anchorScroll = null;
+let anchorPending = false;
 
-  function show(section, animate = false) {
-    pending.delete(section);
-    if (animate) {
-      section.dataset.scrollReveal = "entering";
-    } else {
-      delete section.dataset.scrollReveal;
+function updateFades(showInitial = false) {
+  if (!scrollMotion.matches) return;
+
+  const viewportBottom = document.documentElement.clientHeight;
+  const viewportTop = header?.getBoundingClientRect().bottom ?? 0;
+  const band = Math.min(132, Math.max(36, (viewportBottom - viewportTop) * .24));
+  const positions = fadeBlocks.map(block => [block, block.getBoundingClientRect()]);
+  const protectedViewport = anchorScroll !== null;
+  const expectedOffset = protectedViewport ? anchorScroll - window.scrollY : 0;
+
+  for (const [block, bounds] of positions) {
+    const visible = bounds.bottom > viewportTop && bounds.top < viewportBottom;
+    const destinationVisible = bounds.bottom > viewportTop + expectedOffset
+      && bounds.top < viewportBottom + expectedOffset;
+    const distance = Math.min(bounds.bottom - viewportTop, viewportBottom - bounds.top);
+    const progress = Math.max(0, Math.min(1, distance / Math.min(band, Math.max(1, bounds.height))));
+    const opacity = ((showInitial && visible) || (protectedViewport && (visible || destinationVisible)))
+      ? 1
+      : progress * progress * (3 - 2 * progress);
+    const value = opacity.toFixed(3);
+    if (block.style.getPropertyValue("--scroll-opacity") !== value) {
+      block.style.setProperty("--scroll-opacity", value);
     }
   }
+}
 
-  function revealVisible(animate, viewportBottom = document.documentElement.clientHeight) {
-    const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
-    const positions = Array.from(pending, section => [section, section.getBoundingClientRect()]);
-    for (const [section, bounds] of positions) {
-      if (bounds.top < viewportBottom) show(section, animate && bounds.bottom > headerBottom);
-    }
-  }
-
-  function revealAnchor() {
-    let target = document.querySelector(":target");
-    if (!target && location.hash) {
-      try {
-        target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      } catch {
-        return;
-      }
-    }
-    if (!target) return;
-
-    const section = target.closest("[data-scroll-reveal]");
-    if (section) show(section);
-    // Early fragment navigation can occur after the deferred script runs.
-    const root = document.documentElement;
-    const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-    const destinationBottom = target.getBoundingClientRect().top - padding + root.clientHeight;
-    revealVisible(false, Math.max(root.clientHeight, destinationBottom));
-    for (const entering of document.querySelectorAll('[data-scroll-reveal="entering"]')) {
-      if (entering.getBoundingClientRect().top < document.documentElement.clientHeight) show(entering);
-    }
-  }
-
-  for (const section of sections) {
-    if (section.getBoundingClientRect().top >= document.documentElement.clientHeight) pending.add(section);
-  }
-  for (const section of pending) section.dataset.scrollReveal = "pending";
-  revealAnchor();
-
-  window.addEventListener("scroll", () => {
-    if (scrollFrame || !pending.size) return;
-    scrollFrame = window.requestAnimationFrame(() => {
-      scrollFrame = 0;
-      revealVisible(true);
-    });
-  }, { passive: true });
-
-  window.addEventListener("resize", () => revealVisible(false));
-  window.addEventListener("hashchange", revealAnchor);
-  window.addEventListener("pageshow", event => {
-    if (event.persisted) revealVisible(false);
-  });
-
-  document.addEventListener("click", event => {
-    if (event.target.closest('a[href^="#"]')) window.requestAnimationFrame(revealAnchor);
-  });
-  document.addEventListener("focusin", event => {
-    const section = event.target.closest("[data-scroll-reveal]");
-    if (section) show(section);
-  });
-  document.addEventListener("animationend", event => {
-    if (event.animationName === "portfolio-reveal") show(event.target);
-  });
-  revealMotion.addEventListener("change", () => {
-    if (!revealMotion.matches) {
-      for (const section of document.querySelectorAll("[data-scroll-reveal]")) show(section);
-    }
+function scheduleFades() {
+  if (!scrollMotion.matches || scrollFrame) return;
+  scrollFrame = window.requestAnimationFrame(() => {
+    scrollFrame = 0;
+    updateFades();
   });
 }
+
+function protectFragment(fragment = location.hash) {
+  if (!scrollMotion.matches || !fragment) return;
+  let target;
+  try {
+    target = document.getElementById(decodeURIComponent(fragment.slice(1)));
+  } catch {
+    return;
+  }
+  if (!target) return;
+
+  const root = document.documentElement;
+  const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+  const targetTop = target.getBoundingClientRect().top + window.scrollY;
+  anchorScroll = Math.max(0, Math.min(root.scrollHeight - root.clientHeight, targetTop - padding));
+  anchorPending = Math.abs(window.scrollY - anchorScroll) > 2;
+  updateFades();
+}
+
+function syncMotion() {
+  if (scrollMotion.matches) {
+    for (const block of fadeBlocks) block.dataset.scrollFade = "";
+    protectFragment();
+    updateFades(true);
+  } else {
+    anchorScroll = null;
+    anchorPending = false;
+    for (const block of fadeBlocks) {
+      delete block.dataset.scrollFade;
+      block.style.removeProperty("--scroll-opacity");
+    }
+  }
+}
+
+syncMotion();
+scrollMotion.addEventListener("change", syncMotion);
+
+window.addEventListener("scroll", () => {
+  // The first scroll on a fragment visit is the browser's destination jump.
+  // The next deliberate scroll resumes position-driven fades.
+  if (anchorPending) {
+    anchorScroll = window.scrollY;
+    anchorPending = false;
+  } else if (anchorScroll !== null && Math.abs(window.scrollY - anchorScroll) > 2) {
+    anchorScroll = null;
+  }
+  scheduleFades();
+}, { passive: true });
+
+window.addEventListener("resize", scheduleFades);
+window.addEventListener("load", scheduleFades);
+window.addEventListener("pageshow", scheduleFades);
+window.addEventListener("hashchange", () => protectFragment());
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) protectFragment(link.hash);
+});

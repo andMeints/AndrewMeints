@@ -354,15 +354,7 @@ figcaption { margin-top: .52rem; color: var(--secondary); font-size: .9rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (prefers-contrast: no-preference) {
-  [data-scroll-reveal="pending"]:not(:focus-within):not(:target) { opacity: 0; }
-  [data-scroll-reveal="entering"]:not(:focus-within):not(:target) {
-    animation: portfolio-reveal 640ms cubic-bezier(.22, .72, .28, 1) both;
-  }
-}
-
-@keyframes portfolio-reveal {
-  from { opacity: 0; translate: 0 18px; }
-  to { opacity: 1; translate: 0 0; }
+  [data-scroll-fade]:not(:focus-within):not(:target) { opacity: var(--scroll-opacity, 1); }
 }
 
 @media (forced-colors: active) {
