@@ -1,0 +1,6 @@
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (prefers-contrast: no-preference) {
+  [data-scroll-fade]:not(:focus-within):not(:target) {
+    opacity: var(--scroll-opacity, 1);
+    translate: 0 var(--scroll-shift, 0px);
+  }
+}

@@ -21,6 +21,7 @@ BASE = re.compile(r"/(?:[A-Za-z0-9][A-Za-z0-9-]*/)*")
 RESUME = "assets/andrew-meints-resume.pdf"
 MEDIA_TYPES = {".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
 SITE_CSS = "assets/css/site.css"
+MOTION_CSS = "assets/css/motion.css"
 SITE_JS = "assets/js/site.js"
 YOUTUBE_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 CAD_TYPES = {".glb", ".stl", ".step", ".stp", ".3mf"}
@@ -413,7 +414,7 @@ def generate(staging, preview, base):
     sources = [static]
     if preview:
         sources.insert(0, ROOT.parent / "ReviewAssets")
-    copy_assets(staging, [static], {SITE_CSS, SITE_JS})
+    copy_assets(staging, [static], {SITE_CSS, MOTION_CSS, SITE_JS})
     copy_assets(staging, sources, assets)
     css = (staging / SITE_CSS).read_text(encoding="utf-8")
 
@@ -423,7 +424,8 @@ def generate(staging, preview, base):
 
         links = page_links(profile, href)
         page = render("layout", title=escape(title), description=escape(description),
-                      stylesheet=escape(href(SITE_CSS)), script=escape(href(SITE_JS)),
+                      stylesheet=escape(href(SITE_CSS)), motion_stylesheet=escape(href(MOTION_CSS)),
+                      script=escape(href(SITE_JS)),
                       robots="noindex, nofollow" if preview else "index, follow",
                       main_class=kind, header=render("header", **links), footer=render("footer", **links),
                       content=contents(href, links))

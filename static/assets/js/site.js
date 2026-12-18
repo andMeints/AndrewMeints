@@ -29,29 +29,48 @@ const fadeBlocks = Array.from(document.querySelectorAll([
 let scrollFrame = 0;
 let anchorScroll = null;
 let anchorPending = false;
+let hasScrolled = false;
 
-function updateFades(showInitial = false) {
+function readPosition(block) {
+  const bounds = block.getBoundingClientRect();
+  // Measure the layout position, independent of the visual translation.
+  const translation = getComputedStyle(block).translate.split(" ");
+  const shift = Number.parseFloat(translation[1]) || 0;
+  return { top: bounds.top - shift, bottom: bounds.bottom - shift };
+}
+
+function updateFades(showInitial = !hasScrolled) {
   if (!scrollMotion.matches) return;
 
   const viewportBottom = document.documentElement.clientHeight;
   const viewportTop = header?.getBoundingClientRect().bottom ?? 0;
-  const band = Math.min(132, Math.max(36, (viewportBottom - viewportTop) * .24));
-  const positions = fadeBlocks.map(block => [block, block.getBoundingClientRect()]);
+  const usableHeight = viewportBottom - viewportTop;
+  const band = Math.min(320, Math.max(96, usableHeight * .44), usableHeight * .48);
+  const positions = fadeBlocks.map(block => [block, readPosition(block)]);
   const protectedViewport = anchorScroll !== null;
   const expectedOffset = protectedViewport ? anchorScroll - window.scrollY : 0;
 
   for (const [block, bounds] of positions) {
-    const visible = bounds.bottom > viewportTop && bounds.top < viewportBottom;
+    const fromTop = bounds.bottom - viewportTop;
+    const fromBottom = viewportBottom - bounds.top;
+    const distance = Math.min(fromTop, fromBottom);
+    const visible = distance > 0;
     const destinationVisible = bounds.bottom > viewportTop + expectedOffset
       && bounds.top < viewportBottom + expectedOffset;
-    const distance = Math.min(bounds.bottom - viewportTop, viewportBottom - bounds.top);
-    const progress = Math.max(0, Math.min(1, distance / Math.min(band, Math.max(1, bounds.height))));
-    const opacity = ((showInitial && visible) || (protectedViewport && (visible || destinationVisible)))
-      ? 1
-      : progress * progress * (3 - 2 * progress);
-    const value = opacity.toFixed(3);
-    if (block.style.getPropertyValue("--scroll-opacity") !== value) {
-      block.style.setProperty("--scroll-opacity", value);
+    const protectedBlock = (showInitial && visible)
+      || (protectedViewport && (visible || destinationVisible));
+    const progress = protectedBlock || band <= 0 ? 1 : Math.max(0, Math.min(1, distance / band));
+    const eased = progress * progress * (3 - 2 * progress);
+    const opacity = progress === 0 ? 0 : .12 + .88 * eased;
+    const direction = fromTop < fromBottom ? -1 : 1;
+    const offset = direction * 24 * (1 - eased);
+    const alpha = opacity.toFixed(3);
+    const shift = progress === 1 ? "0px" : offset.toFixed(2) + "px";
+    if (block.style.getPropertyValue("--scroll-opacity") !== alpha) {
+      block.style.setProperty("--scroll-opacity", alpha);
+    }
+    if (block.style.getPropertyValue("--scroll-shift") !== shift) {
+      block.style.setProperty("--scroll-shift", shift);
     }
   }
 }
@@ -93,6 +112,7 @@ function syncMotion() {
     for (const block of fadeBlocks) {
       delete block.dataset.scrollFade;
       block.style.removeProperty("--scroll-opacity");
+      block.style.removeProperty("--scroll-shift");
     }
   }
 }
@@ -108,6 +128,9 @@ window.addEventListener("scroll", () => {
     anchorPending = false;
   } else if (anchorScroll !== null && Math.abs(window.scrollY - anchorScroll) > 2) {
     anchorScroll = null;
+    hasScrolled = true;
+  } else if (anchorScroll === null) {
+    hasScrolled = true;
   }
   scheduleFades();
 }, { passive: true });
