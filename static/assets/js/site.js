@@ -27,22 +27,32 @@ if (revealMotion.matches) {
     }
   }
 
-  function revealVisible(animate) {
-    const viewportHeight = document.documentElement.clientHeight;
+  function revealVisible(animate, viewportBottom = document.documentElement.clientHeight) {
     const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
     const positions = Array.from(pending, section => [section, section.getBoundingClientRect()]);
     for (const [section, bounds] of positions) {
-      if (bounds.top < viewportHeight) show(section, animate && bounds.bottom > headerBottom);
+      if (bounds.top < viewportBottom) show(section, animate && bounds.bottom > headerBottom);
     }
   }
 
   function revealAnchor() {
-    const target = document.querySelector(":target");
+    let target = document.querySelector(":target");
+    if (!target && location.hash) {
+      try {
+        target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      } catch {
+        return;
+      }
+    }
     if (!target) return;
 
     const section = target.closest("[data-scroll-reveal]");
     if (section) show(section);
-    revealVisible(false);
+    // Early fragment navigation can occur after the deferred script runs.
+    const root = document.documentElement;
+    const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const destinationBottom = target.getBoundingClientRect().top - padding + root.clientHeight;
+    revealVisible(false, Math.max(root.clientHeight, destinationBottom));
     for (const entering of document.querySelectorAll('[data-scroll-reveal="entering"]')) {
       if (entering.getBoundingClientRect().top < document.documentElement.clientHeight) show(entering);
     }
