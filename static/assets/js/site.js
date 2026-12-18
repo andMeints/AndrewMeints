@@ -13,6 +13,8 @@ const scrollMotion = window.matchMedia(
   "(prefers-reduced-motion: no-preference) and (forced-colors: none) and (prefers-contrast: no-preference)"
 );
 const fadeBlocks = Array.from(document.querySelectorAll([
+  ".intro-copy",
+  ".portrait",
   ".skills > h2",
   ".skills-grid > div",
   "#projects > h2",
@@ -34,7 +36,7 @@ let hasScrolled = false;
 function readPosition(block) {
   const bounds = block.getBoundingClientRect();
   // Measure the layout position, independent of the visual translation.
-  const translation = getComputedStyle(block).translate.split(" ");
+  const translation = (getComputedStyle(block).translate || "none").split(" ");
   const shift = Number.parseFloat(translation[1]) || 0;
   return { top: bounds.top - shift, bottom: bounds.bottom - shift };
 }
@@ -61,7 +63,7 @@ function updateFades(showInitial = !hasScrolled) {
       || (protectedViewport && (visible || destinationVisible));
     const progress = protectedBlock || band <= 0 ? 1 : Math.max(0, Math.min(1, distance / band));
     const eased = progress * progress * (3 - 2 * progress);
-    const opacity = progress === 0 ? 0 : .12 + .88 * eased;
+    const opacity = .12 * Math.min(1, progress / .12) + .88 * eased;
     const direction = fromTop < fromBottom ? -1 : 1;
     const offset = direction * 24 * (1 - eased);
     const alpha = opacity.toFixed(3);
