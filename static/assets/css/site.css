@@ -354,12 +354,15 @@ figcaption { margin-top: .52rem; color: var(--secondary); font-size: .9rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (prefers-contrast: no-preference) {
-  .scroll-fade > * { transition: opacity 460ms ease, translate 460ms ease; }
-  .scroll-fade img { transition: opacity 460ms ease; }
-  .scroll-fade[data-fade-edge]:not(:focus-within) > * { opacity: .88; translate: 0 1.1rem; }
-  .scroll-fade[data-fade-edge="top"]:not(:focus-within) > * { translate: 0 -1.1rem; }
-  .scroll-fade[data-fade-edge]:not(:focus-within) img { opacity: .68; }
-  .scroll-fade:focus-within > *, .scroll-fade:focus-within img { transition: none; }
+  [data-scroll-reveal="pending"]:not(:focus-within):not(:target) { opacity: 0; }
+  [data-scroll-reveal="entering"]:not(:focus-within):not(:target) {
+    animation: portfolio-reveal 640ms cubic-bezier(.22, .72, .28, 1) both;
+  }
+}
+
+@keyframes portfolio-reveal {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 @media (forced-colors: active) {

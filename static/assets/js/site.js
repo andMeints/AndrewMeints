@@ -9,58 +9,78 @@ if (header && "ResizeObserver" in window) {
   syncHeader();
 }
 
-if ("IntersectionObserver" in window) {
-  const sections = document.querySelectorAll(".intro, .skills, .entry, .case-section, .project-hero");
-  let observer;
-  let bandTop;
-  let bandBottom;
-  let lastScroll = window.scrollY;
+const revealMotion = window.matchMedia(
+  "(prefers-reduced-motion: no-preference) and (forced-colors: none) and (prefers-contrast: no-preference)"
+);
+
+if (revealMotion.matches) {
+  const sections = document.querySelectorAll(".skills, #projects > h2, .entry, .project-hero, .case-section");
+  const pending = new Set();
   let scrollFrame = 0;
 
-  function updateFade(section, bounds) {
-    if (bounds.bottom < bandTop) {
-      section.dataset.fadeEdge = "top";
-    } else if (bounds.top > bandBottom) {
-      section.dataset.fadeEdge = "bottom";
+  function show(section, animate = false) {
+    pending.delete(section);
+    if (animate) {
+      section.dataset.scrollReveal = "entering";
     } else {
-      delete section.dataset.fadeEdge;
+      delete section.dataset.scrollReveal;
     }
   }
 
-  function observeReadingBand() {
-    const height = document.documentElement.clientHeight;
-    const edge = Math.round(Math.min(140, height * 0.18));
-    const stickyHeight = header ? header.getBoundingClientRect().height : 0;
-    bandTop = Math.round(Math.min(stickyHeight + edge, height * 0.53));
-    bandBottom = height - edge;
-
-    observer?.disconnect();
-    observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        updateFade(entry.target, entry.boundingClientRect);
-      }
-    }, { rootMargin: `-${bandTop}px 0px -${edge}px 0px` });
-
-    for (const section of sections) {
-      section.classList.add("scroll-fade");
-      observer.observe(section);
+  function revealVisible(animate) {
+    const viewportHeight = document.documentElement.clientHeight;
+    const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+    const positions = Array.from(pending, section => [section, section.getBoundingClientRect()]);
+    for (const [section, bounds] of positions) {
+      if (bounds.top < viewportHeight) show(section, animate && bounds.bottom > headerBottom);
     }
   }
 
-  observeReadingBand();
-  window.addEventListener("resize", observeReadingBand);
+  function revealAnchor() {
+    const target = document.querySelector(":target");
+    if (!target) return;
+
+    const section = target.closest("[data-scroll-reveal]");
+    if (section) show(section);
+    revealVisible(false);
+    for (const entering of document.querySelectorAll('[data-scroll-reveal="entering"]')) {
+      if (entering.getBoundingClientRect().top < document.documentElement.clientHeight) show(entering);
+    }
+  }
+
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top >= document.documentElement.clientHeight) pending.add(section);
+  }
+  for (const section of pending) section.dataset.scrollReveal = "pending";
+  revealAnchor();
 
   window.addEventListener("scroll", () => {
-    if (scrollFrame) return;
+    if (scrollFrame || !pending.size) return;
     scrollFrame = window.requestAnimationFrame(() => {
       scrollFrame = 0;
-      const delta = Math.abs(window.scrollY - lastScroll);
-      lastScroll = window.scrollY;
-      if (delta < bandBottom - bandTop) return;
-
-      // A scroll jump can skip the entire band without firing the observer.
-      const positions = Array.from(sections, section => [section, section.getBoundingClientRect()]);
-      for (const [section, bounds] of positions) updateFade(section, bounds);
+      revealVisible(true);
     });
   }, { passive: true });
+
+  window.addEventListener("resize", () => revealVisible(false));
+  window.addEventListener("hashchange", revealAnchor);
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) revealVisible(false);
+  });
+
+  document.addEventListener("click", event => {
+    if (event.target.closest('a[href^="#"]')) window.requestAnimationFrame(revealAnchor);
+  });
+  document.addEventListener("focusin", event => {
+    const section = event.target.closest("[data-scroll-reveal]");
+    if (section) show(section);
+  });
+  document.addEventListener("animationend", event => {
+    if (event.animationName === "portfolio-reveal") show(event.target);
+  });
+  revealMotion.addEventListener("change", () => {
+    if (!revealMotion.matches) {
+      for (const section of document.querySelectorAll("[data-scroll-reveal]")) show(section);
+    }
+  });
 }
