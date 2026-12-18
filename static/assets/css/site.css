@@ -331,18 +331,24 @@ figcaption { margin-top: .52rem; color: var(--secondary); font-size: .9rem; }
 .supporting-figures { gap: clamp(1rem, 3vw, 2rem); }
 
 .figure { min-width: 0; }
-.figure img { width: auto; border-radius: 3px; }
-.figure a { display: inline-block; max-width: 100%; vertical-align: top; }
+.figure img {
+  width: min(100%, var(--measure));
+  aspect-ratio: var(--image-ratio);
+  border-radius: 3px;
+}
+.figure a, .figure picture { display: block; max-width: 100%; }
+.portrait.figure img { width: 100%; aspect-ratio: 4 / 5; }
 .figure-open { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9rem; text-decoration: underline; }
 .figure a + figcaption { margin-top: .2rem; }
 
 .supporting-figures {
+  --image-cap: 27rem;
   padding: clamp(.8rem, 2.25vw, 1.5rem);
   border-radius: 4px;
   background: var(--surface-muted);
 }
-.supporting-figures img { max-block-size: 27rem; object-fit: contain; }
 .project-hero {
+  --image-cap: min(74vh, 42rem);
   padding: clamp(.9rem, 2.6vw, 2rem);
   border: 1px solid var(--night-line);
   border-radius: 16px;
@@ -350,8 +356,12 @@ figcaption { margin-top: .52rem; color: var(--secondary); font-size: .9rem; }
     radial-gradient(ellipse 95% 65% at center bottom, #1d2947 0%, transparent 90%),
     var(--night);
 }
-.project-hero a { display: block; }
-.project-hero img { max-block-size: min(74vh, 42rem); margin-inline: auto; object-fit: contain; }
+.supporting-figures img, .project-hero img {
+  width: min(100%, var(--measure), calc(var(--image-cap) * var(--image-ratio)));
+  max-block-size: var(--image-cap);
+  object-fit: contain;
+}
+.project-hero img { margin-inline: auto; }
 
 .video-card {
   margin-top: 1rem;

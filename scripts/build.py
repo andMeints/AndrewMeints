@@ -263,7 +263,9 @@ def full_figure(figure, href, *, immediate=False, css="", direct=False, sizes="(
         label = f'Open full-size image: {escape(figure["alt"])}'
         markup = (f'<a href="{escape(href(figure["path"]))}" aria-label="{label}">'
                   f'{markup}<span class="figure-open">Open full-size image</span></a>')
-    return f'<figure class="figure {css}" style="--measure: {figure["width"]}px">{markup}{caption_html}</figure>'
+    ratio = figure["width"] / figure["height"]
+    return (f'<figure class="figure {css}" style="--measure: {figure["width"]}px; '
+            f'--image-ratio: {ratio:.8f}">{markup}{caption_html}</figure>')
 
 
 def project_cover(project):
