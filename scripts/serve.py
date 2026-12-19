@@ -26,6 +26,17 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
             return str(Path(self.directory) / ".missing-path")
         return super().translate_path("/" + request_path.removeprefix(self.base))
 
+    def send_head(self):
+        # A review build can change while the browser is open.
+        for header in ("If-Modified-Since", "If-None-Match"):
+            if header in self.headers:
+                del self.headers[header]
+        return super().send_head()
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def list_directory(self, path):
         self.send_error(HTTPStatus.NOT_FOUND)
         return None
