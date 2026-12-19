@@ -37,6 +37,10 @@
           "width": 480
         },
         {
+          "path": "assets/images/seven-segment/physical-breadboard-original-720.webp",
+          "width": 720
+        },
+        {
           "path": "assets/images/seven-segment/physical-breadboard-original-800.webp",
           "width": 800
         },
@@ -59,6 +63,10 @@
           "width": 480
         },
         {
+          "path": "assets/images/seven-segment/multisim-schematic-original-720.webp",
+          "width": 720
+        },
+        {
           "path": "assets/images/seven-segment/multisim-schematic-original-800.webp",
           "width": 800
         },
@@ -79,6 +87,10 @@
         {
           "path": "assets/images/seven-segment/simulated-breadboard-original-480.webp",
           "width": 480
+        },
+        {
+          "path": "assets/images/seven-segment/simulated-breadboard-original-720.webp",
+          "width": 720
         },
         {
           "path": "assets/images/seven-segment/simulated-breadboard-original-800.webp",
