@@ -28,65 +28,69 @@
   ],
   "figures": [
     {
-      "path": "assets/images/seven-segment/physical-breadboard-full.jpg",
-      "width": 1388,
-      "height": 1850,
+      "path": "assets/images/seven-segment/physical-breadboard-original.png",
+      "width": 1536,
+      "height": 2048,
       "variants": [
         {
-          "path": "assets/images/seven-segment/physical-breadboard-full-480.webp",
+          "path": "assets/images/seven-segment/physical-breadboard-original-480.webp",
           "width": 480
         },
         {
-          "path": "assets/images/seven-segment/physical-breadboard-full-800.webp",
+          "path": "assets/images/seven-segment/physical-breadboard-original-800.webp",
           "width": 800
         },
         {
-          "path": "assets/images/seven-segment/physical-breadboard-full-1388.webp",
-          "width": 1388
+          "path": "assets/images/seven-segment/physical-breadboard-original-1536.webp",
+          "width": 1536
         }
       ],
-      "alt": "Full bench photograph of the wired breadboard, the seven-segment display and the NI myDAQ.",
-      "caption": "The full bench photo shows the wired circuit, its display and the data acquisition hardware.",
+      "alt": "Full bench photograph of the wired breadboard, seven-segment display and NI myDAQ.",
+      "caption": "The original full bench photograph shows the wired circuit, its display and the data acquisition hardware.",
       "section": "hold-and-reset"
     },
     {
-      "path": "assets/images/seven-segment/multisim-clock-detail.jpg",
-      "width": 1135,
-      "height": 332,
+      "path": "assets/images/seven-segment/multisim-schematic-original.png",
+      "width": 1452,
+      "height": 1448,
       "variants": [
         {
-          "path": "assets/images/seven-segment/multisim-clock-detail-480.webp",
+          "path": "assets/images/seven-segment/multisim-schematic-original-480.webp",
           "width": 480
         },
         {
-          "path": "assets/images/seven-segment/multisim-clock-detail-800.webp",
+          "path": "assets/images/seven-segment/multisim-schematic-original-800.webp",
           "width": 800
         },
         {
-          "path": "assets/images/seven-segment/multisim-clock-detail-1135.webp",
-          "width": 1135
+          "path": "assets/images/seven-segment/multisim-schematic-original-1452.webp",
+          "width": 1452
         }
       ],
-      "alt": "NI Multisim detail of the 555 timer at left and three D flip-flops at right.",
-      "caption": "This excerpt from the NI Multisim schematic shows the 555 timer and the three D flip-flops that store the current state.",
+      "alt": "Full NI Multisim circuit schematic showing the timer, state logic and display connections.",
+      "caption": "The original complete NI Multisim schematic shows the simulated timer, flip-flops, logic and display connections.",
       "section": "clock-and-state"
     },
     {
-      "path": "assets/images/seven-segment/simulated-breadboard-detail.jpg",
-      "width": 680,
-      "height": 448,
+      "path": "assets/images/seven-segment/simulated-breadboard-original.png",
+      "width": 1162,
+      "height": 1232,
       "variants": [
         {
-          "path": "assets/images/seven-segment/simulated-breadboard-detail-480.webp",
+          "path": "assets/images/seven-segment/simulated-breadboard-original-480.webp",
           "width": 480
         },
         {
-          "path": "assets/images/seven-segment/simulated-breadboard-detail-680.webp",
-          "width": 680
+          "path": "assets/images/seven-segment/simulated-breadboard-original-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/seven-segment/simulated-breadboard-original-1162.webp",
+          "width": 1162
         }
       ],
-      "alt": "Detail of the simulated breadboard showing the power supply, a 555 timer and two 74HC74 packages.",
-      "caption": "This excerpt from the simulated breadboard shows the power connections, timer and flip-flop chips used to plan the physical wiring.",
+      "alt": "Full simulated breadboard layout showing the power supply, timer, logic chips and wiring.",
+      "caption": "The original complete simulated breadboard layout shows the power connections, components and wiring used to plan the physical circuit.",
       "section": "clock-and-state"
     }
   ],
@@ -94,7 +98,7 @@
     "top-loader-classifier"
   ],
   "hero": {
-    "path": "assets/images/seven-segment/physical-breadboard-full.jpg",
+    "path": "assets/images/seven-segment/physical-breadboard-original.png",
     "repeat_in_section": true
   }
 }

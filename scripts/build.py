@@ -285,8 +285,13 @@ def home_contents(profile, projects, href, links):
     entries = []
     for index, (slug, project) in enumerate(projects.items()):
         cover = project_cover(project)
-        sizes = "(min-width: 1280px) 590px, (min-width: 640px) 45vw, 92vw"
+        entry_class = ""
         if index == 0:
+            entry_class = "feature"
+        elif slug == "plant-watering":
+            entry_class = "feature-secondary"
+        sizes = "(min-width: 1280px) 590px, (min-width: 640px) 45vw, 92vw"
+        if entry_class:
             sizes = "(min-width: 1280px) 690px, (min-width: 768px) 54vw, 92vw"
         cover_html = ""
         if cover:
@@ -294,7 +299,7 @@ def home_contents(profile, projects, href, links):
             caption = cover.get("caption")
             caption_html = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
             cover_html = f'<figure class="cover">{cover_image}{caption_html}</figure>'
-        entries.append(render("project-entry", image=cover_html, entry_class="feature" if index == 0 else "",
+        entries.append(render("project-entry", image=cover_html, entry_class=entry_class,
                               href=escape(href(project_route(slug))), title=escape(project["title"]),
                               takeaway=escape(project["takeaway"]), role=escape(project["role"])))
     return render("home", **links, education=escape(profile["education"]),

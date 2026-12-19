@@ -63,6 +63,7 @@ function updateFades(showInitial = !hasScrolled) {
       || (protectedViewport && (visible || destinationVisible));
     const progress = protectedBlock || band <= 0 ? 1 : Math.max(0, Math.min(1, distance / band));
     const eased = progress * progress * (3 - 2 * progress);
+    const zoom = (.9 + .1 * eased).toFixed(3);
     const opacity = .12 * Math.min(1, progress / .12) + .88 * eased;
     const direction = fromTop < fromBottom ? -1 : 1;
     const offset = direction * 24 * (1 - eased);
@@ -73,6 +74,9 @@ function updateFades(showInitial = !hasScrolled) {
     }
     if (block.style.getPropertyValue("--scroll-shift") !== shift) {
       block.style.setProperty("--scroll-shift", shift);
+    }
+    if (block.style.getPropertyValue("--scroll-image-scale") !== zoom) {
+      block.style.setProperty("--scroll-image-scale", zoom);
     }
   }
 }
@@ -115,6 +119,7 @@ function syncMotion() {
       delete block.dataset.scrollFade;
       block.style.removeProperty("--scroll-opacity");
       block.style.removeProperty("--scroll-shift");
+      block.style.removeProperty("--scroll-image-scale");
     }
   }
 }

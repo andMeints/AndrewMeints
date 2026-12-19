@@ -3,4 +3,9 @@
     opacity: var(--scroll-opacity, 1);
     translate: 0 var(--scroll-shift, 0px);
   }
+
+  [data-scroll-fade]:not(:focus-within):not(:target) img {
+    scale: var(--scroll-image-scale, 1);
+    transform-origin: center;
+  }
 }
