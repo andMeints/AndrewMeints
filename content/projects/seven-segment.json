@@ -1,7 +1,7 @@
 {
   "slug": "seven-segment",
   "title": "Seven-Segment State Machine",
-  "takeaway": "I simulated and wired a clocked display that advances through a sequence and supports pause and reset.",
+  "takeaway": "I simulated and wired a clocked display that advances through a sequence, with hold, reset and on/off controls.",
   "role": "Logic design and wiring",
   "context": "Digital electronics coursework",
   "tools": [
@@ -19,9 +19,9 @@
       "id": "clock-and-state"
     },
     {
-      "heading": "Adding two controls",
+      "heading": "Hold, reset and on/off controls",
       "paragraphs": [
-        "One switch holds the current digit so the sequence can pause. The other returns the circuit to its starting state so it can restart from a known position. I simplified the logic, simulated the design in NI Multisim and used the simulated layout as a guide when wiring the physical breadboard."
+        "The hold switch pauses the sequence on the current digit. The reset switch returns the circuit to its starting state. A third switch turns the circuit on and off. I simplified the logic, simulated the design in NI Multisim and used the simulated layout as a guide when wiring the physical breadboard."
       ],
       "id": "hold-and-reset"
     }

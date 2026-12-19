@@ -163,5 +163,39 @@
   "hero": {
     "path": "assets/images/top-loader-classifier/prototype.jpg",
     "repeat_in_section": false
+  },
+  "evidence_table": {
+    "heading": "Recorded gate calibration settings",
+    "section": "stepped-gate",
+    "headers": [
+      "Holder size (pt)",
+      "Actuator pulse width (µs)"
+    ],
+    "rows": [
+      [
+        "20",
+        "1,030"
+      ],
+      [
+        "55",
+        "1,036"
+      ],
+      [
+        "79",
+        "1,042"
+      ],
+      [
+        "100",
+        "1,044"
+      ],
+      [
+        "120",
+        "1,046"
+      ],
+      [
+        "130",
+        "1,050"
+      ]
+    ]
   }
 }

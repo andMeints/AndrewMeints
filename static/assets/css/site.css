@@ -367,6 +367,7 @@ figcaption { margin-top: .52rem; color: var(--secondary); font-size: .9rem; }
 .case-section p, .case-section ul, .case-section ol { margin-block: .85rem 0; }
 
 .case-layout, .case-copy, .supporting-figures { min-width: 0; }
+:is(#case-baseline, #case-scope) .case-layout:not(.case-layout-with-figures) .case-copy p { max-width: none; }
 .supporting-figures { gap: clamp(1rem, 3vw, 2rem); }
 
 .figure { min-width: 0; }

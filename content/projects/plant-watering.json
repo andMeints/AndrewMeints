@@ -95,6 +95,28 @@
       "alt": "Onshape model of the stand with its upright hose support and vented base.",
       "caption": "The Onshape model shows how the support rises from the vented base to position the hose.",
       "section": "base-design"
+    },
+    {
+      "path": "assets/images/plant-watering/pump-controls-test.png",
+      "width": 974,
+      "height": 759,
+      "variants": [
+        {
+          "path": "assets/images/plant-watering/pump-controls-test-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/plant-watering/pump-controls-test-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/plant-watering/pump-controls-test-974.webp",
+          "width": 974
+        }
+      ],
+      "alt": "Arduino and wired breadboard connected to a small water pump and two clear water containers.",
+      "caption": "The pump-control test setup connects the Arduino and dial to a small pump with tubing between two water containers.",
+      "section": "water-dose"
     }
   ],
   "related": [

@@ -15,21 +15,21 @@
     {
       "heading": "Taking three parts from CAD to the mill",
       "paragraphs": [
-        "I modeled the three parts in SOLIDWORKS, created toolpaths in SolidCAM and generated the G-code the mill used to move the cutter. The shapes called for different operations, from drilling and engraving RenShape to cutting two curved surfaces in aluminum."
+        "I modeled the three parts in SOLIDWORKS, created toolpaths in SolidCAM and generated the G-code the mill used to move the cutter. The shapes called for different operations, from drilling and engraving RenShape to cutting raised and lowered contours in aluminum."
       ],
       "id": "workflow"
     },
     {
-      "heading": "Machining across two faces",
+      "heading": "Separate programs for two faces",
       "paragraphs": [
-        "On the first RenShape block, I milled the circular pocket around the raised cross and drilled the four corner holes. Then I machined a second face to engrave my initials. Working across adjoining faces meant the same model had to define features cut from two directions. The second RenShape part has a slot and a recessed Ohio State Block O."
+        "On the first RenShape block, I used one G-code program to mill the circular pocket around the raised cross and drill the four corner holes. I used a different G-code program in a separate machining operation to engrave my initials on the second face. The second RenShape part has a slot and a recessed Ohio State Block O."
       ],
       "id": "renshape"
     },
     {
-      "heading": "Changing depth along a contour",
+      "heading": "Machining raised and lowered contours",
       "paragraphs": [
-        "The aluminum part has a flat pocket floor and two raised surfaces that curve above it. I programmed the toolpath in SolidCAM to change cutting depth along each contour. The finished part shows the pocket floor and the two raised forms, with cutter traces visible around them."
+        "The aluminum part has a flat pocket floor with one raised surface and one lowered surface. I used SolidCAM contour tools to create the G-code for machining the part on a CNC mill. The finished part shows both curved contours, with toolpath traces visible around them."
       ],
       "id": "aluminum"
     }
@@ -97,8 +97,8 @@
           "width": 1400
         }
       ],
-      "alt": "Milled aluminum pocket with two raised curved surfaces and visible toolpath traces.",
-      "caption": "The aluminum part combines a flat pocket floor with two raised, curved surfaces.",
+      "alt": "Milled aluminum part with a raised curved surface, a lowered curved surface and visible toolpath traces.",
+      "caption": "The aluminum part combines a flat pocket floor with one raised and one lowered curved surface.",
       "section": "aluminum"
     }
   ],

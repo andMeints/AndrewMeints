@@ -180,6 +180,10 @@ def validate_content():
         if "evidence_table" in project:
             table = project["evidence_table"]
             nonempty_text(table["heading"], "evidence heading")
+            if "section" in table:
+                target_section = nonempty_text(table["section"], "evidence table section")
+                if target_section not in section_ids:
+                    raise ValueError(f"{slug} evidence table refers to unknown section: {target_section!r}")
             if len(texts(table["headers"], "evidence headers")) != 2:
                 raise ValueError("evidence table needs two column headers")
             for row in array(table["rows"], "evidence rows"):
@@ -319,6 +323,21 @@ def case_contents(project, projects, href, links):
         if figure is not hero or hero_settings.get("repeat_in_section", False):
             figures_by_section[figure["section"]].append(figure)
 
+    evidence = ""
+    section_table = ""
+    table = project.get("evidence_table")
+    if table and table["rows"]:
+        headers = "".join(f'<th scope="col">{escape(header)}</th>' for header in table["headers"])
+        rows = "".join(f'<tr><th scope="row">{escape(left)}</th><td>{escape(right)}</td></tr>'
+                       for left, right in table["rows"])
+        table_body = f'<thead><tr>{headers}</tr></thead><tbody>{rows}</tbody></table>'
+        if "section" in table:
+            section_table = (f'<table class="evidence-table"><caption>{escape(table["heading"])}</caption>'
+                             f'{table_body}')
+        else:
+            evidence = (f'<section class="case-section"><h2 id="evidence-heading">{escape(table["heading"])}</h2>'
+                        f'<table class="evidence-table" aria-labelledby="evidence-heading">{table_body}</section>')
+
     sections = []
     first_image = hero is None
     for section in project["sections"]:
@@ -326,6 +345,8 @@ def case_contents(project, projects, href, links):
         steps = "".join(f"<li>{escape(step)}</li>" for step in section.get("steps", []))
         if steps:
             paragraphs += f"<ol>{steps}</ol>"
+        if section_table and table["section"] == section["id"]:
+            paragraphs += section_table
         images = []
         for figure in figures_by_section[section["id"]]:
             images.append(full_figure(figure, href, immediate=first_image, direct=True,
@@ -376,15 +397,6 @@ def case_contents(project, projects, href, links):
     if related:
         items = "".join(f"<li>{link}</li>" for link in related)
         related_html = f'<section class="case-section"><h2>Related work</h2><ul>{items}</ul></section>'
-    evidence = ""
-    table = project.get("evidence_table")
-    if table and table["rows"]:
-        headers = "".join(f'<th scope="col">{escape(header)}</th>' for header in table["headers"])
-        rows = "".join(f'<tr><th scope="row">{escape(left)}</th><td>{escape(right)}</td></tr>'
-                       for left, right in table["rows"])
-        evidence = (f'<section class="case-section"><h2 id="evidence-heading">{escape(table["heading"])}</h2>'
-                    f'<table class="evidence-table" aria-labelledby="evidence-heading">'
-                    f'<thead><tr>{headers}</tr></thead><tbody>{rows}</tbody></table></section>')
     return render("case", **links, title=escape(project["title"]), takeaway=escape(project["takeaway"]),
                   metadata=details, opening_figure=opening_figure, sections="".join(sections),
                   videos=video_section, cad=cad_section,
