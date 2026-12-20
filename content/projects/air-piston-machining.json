@@ -1,0 +1,176 @@
+{
+  "slug": "air-piston-machining",
+  "title": "Air Piston Manufacturing",
+  "takeaway": "I used milling, lathe turning and tapping to manufacture and assemble an air piston.",
+  "role": "Machining and assembly",
+  "context": "Manufacturing project",
+  "tools": [
+    "Milling machine",
+    "Lathe",
+    "Hole tapping"
+  ],
+  "sections": [
+    {
+      "id": "milling-and-tapping",
+      "heading": "Machining the block and tapping holes",
+      "paragraphs": [
+        "I used a mill to machine the block of the air piston and tapped holes as part of the manufacturing work. The block photos show the different faces and the hole pattern."
+      ]
+    },
+    {
+      "id": "lathe-turning",
+      "heading": "Turning the piston components",
+      "paragraphs": [
+        "I used a lathe to turn the round piston components. My machining work used milling and lathe turning to achieve dimensions within 0.001 in. The separated piston and rod photos show the geometry of the finished components."
+      ]
+    },
+    {
+      "id": "assembled-piston",
+      "heading": "Putting the parts together",
+      "paragraphs": [
+        "I completed the manufactured piston assembly. The photos show the turned components and rod fitted into the machined block."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/images/air-piston-machining/assembled-piston.jpg",
+      "width": 1501,
+      "height": 2000,
+      "variants": [
+        {
+          "path": "assets/images/air-piston-machining/assembled-piston-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/air-piston-machining/assembled-piston-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/air-piston-machining/assembled-piston-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Assembled air piston project with the rod extending from a rectangular machined block.",
+      "caption": "The assembled air piston project with the rod and turned components fitted into the machined block.",
+      "section": "assembled-piston"
+    },
+    {
+      "path": "assets/images/air-piston-machining/machined-block.jpg",
+      "width": 1501,
+      "height": 2000,
+      "variants": [
+        {
+          "path": "assets/images/air-piston-machining/machined-block-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/air-piston-machining/machined-block-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/air-piston-machining/machined-block-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Rectangular machined block with a hole pattern on its upper face.",
+      "caption": "The upper face of the machined block shows the hole pattern.",
+      "section": "milling-and-tapping"
+    },
+    {
+      "path": "assets/images/air-piston-machining/block-end-detail.jpg",
+      "width": 1501,
+      "height": 2000,
+      "variants": [
+        {
+          "path": "assets/images/air-piston-machining/block-end-detail-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/air-piston-machining/block-end-detail-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/air-piston-machining/block-end-detail-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "End face of a machined metal block with a circular recess and a central hole.",
+      "caption": "An end view of the block shows its circular recess and central opening.",
+      "section": "milling-and-tapping"
+    },
+    {
+      "path": "assets/images/air-piston-machining/piston-rod.jpg",
+      "width": 1600,
+      "height": 1201,
+      "variants": [
+        {
+          "path": "assets/images/air-piston-machining/piston-rod-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/air-piston-machining/piston-rod-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/air-piston-machining/piston-rod-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Round turned component attached to a long metal rod with an end hole.",
+      "caption": "The separated piston and rod show the turned round form and the rod features.",
+      "section": "lathe-turning"
+    },
+    {
+      "path": "assets/images/air-piston-machining/piston-end-detail.jpg",
+      "width": 1501,
+      "height": 2000,
+      "variants": [
+        {
+          "path": "assets/images/air-piston-machining/piston-end-detail-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/air-piston-machining/piston-end-detail-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/air-piston-machining/piston-end-detail-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "End detail of the round turned piston component and attached rod.",
+      "caption": "The end view shows the circular form of the turned component.",
+      "section": "lathe-turning"
+    },
+    {
+      "path": "assets/images/air-piston-machining/assembly-angle.jpg",
+      "width": 1501,
+      "height": 2000,
+      "variants": [
+        {
+          "path": "assets/images/air-piston-machining/assembly-angle-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/air-piston-machining/assembly-angle-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/air-piston-machining/assembly-angle-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Alternate assembled air piston view with the rod angled above the block.",
+      "caption": "Another view of the assembled piston and the relationship between the rod and block.",
+      "section": "assembled-piston"
+    }
+  ],
+  "related": [
+    "cnc-machining"
+  ],
+  "hero": {
+    "path": "assets/images/air-piston-machining/assembled-piston.jpg",
+    "repeat_in_section": true
+  }
+}
