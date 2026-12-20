@@ -13,7 +13,8 @@ const prefix = process.argv[4] ?? '/AndrewMeints/';
 const phase = process.argv[5] ?? 'final';
 const engine = process.argv[6] ?? 'edge';
 const expectedCases = ['top-loader-classifier', 'wii-remote', 'cnc-machining',
-  'powered-brace', 'plant-watering', 'motor-stand', 'lidar-occupancy',
+  'powered-brace', 'plant-watering', 'air-piston-machining', 'aircraft-cfd',
+  'motor-stand', 'lidar-occupancy',
   'seven-segment', 'matlab-connect-four'];
 const routes = ['', 'contact/', ...(phase === 'example' ? expectedCases.slice(0, 1)
   : expectedCases).map(slug => 'projects/' + slug + '/'), 'nonexistent/deep/path/'];
