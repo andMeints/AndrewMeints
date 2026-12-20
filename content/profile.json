@@ -37,5 +37,25 @@
       "details": "NI Multisim, breadboarding, soldering, sensor calibration",
       "project": "top-loader-classifier"
     }
-  ]
+  ],
+  "portrait": {
+    "path": "assets/images/profile/andrew-meints-portrait.png",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Portrait of Andrew Meints",
+    "variants": [
+      {
+        "path": "assets/images/profile/andrew-meints-portrait-480.webp",
+        "width": 480
+      },
+      {
+        "path": "assets/images/profile/andrew-meints-portrait-800.webp",
+        "width": 800
+      },
+      {
+        "path": "assets/images/profile/andrew-meints-portrait-1122.webp",
+        "width": 1122
+      }
+    ]
+  }
 }
