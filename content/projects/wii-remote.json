@@ -1,7 +1,7 @@
 {
   "slug": "wii-remote",
   "title": "Wii Remote Reverse Engineering",
-  "takeaway": "I modeled the B trigger and D-pad and assembled our team’s complete Wii Remote in SOLIDWORKS.",
+  "takeaway": "I modeled six parts and assembled our team’s complete Wii Remote in SOLIDWORKS.",
   "role": "Part modeling, drawing and assembly",
   "context": "Four-person team",
   "tools": [
@@ -11,18 +11,33 @@
   ],
   "sections": [
     {
-      "heading": "Measuring the molded parts",
+      "heading": "Reverse engineering our Wii Remote",
       "paragraphs": [
-        "We reverse engineered a Wii Remote as a team. I modeled the B trigger and D-pad, made the dimensioned drawing for the battery coil, and assembled the parts from our four-person team into the complete SOLIDWORKS model. The curved underside of the trigger and its internal ribs made it difficult to take direct measurements."
+        "We reverse engineered a Wii Remote as a four-person team. I modeled the B Button, D-Pad Button, Battery Coil, Circuit Board, Home Button Backing and Speaker. I also prepared the dimensioned drawing for the Battery Coil and assembled our team's modeled parts into the complete SOLIDWORKS model.",
+        "The exploded assembly drawing shows all 24 parts from our team model and their positions in the assembled controller."
       ],
       "id": "molded-parts"
     },
     {
       "heading": "Finding dimensions by subtraction",
       "paragraphs": [
-        "I chose an origin on the trigger and measured to the endpoints and peaks of its arcs. Those points gave me enough geometry to rebuild the profile with lines and arcs. Where the calipers could not reach between ribs, I took measurements from accessible faces and subtracted the offsets to locate the hidden features."
+        "I chose an origin on the trigger and measured to the endpoints and peaks of its arcs. Those points gave me enough geometry to rebuild the profile with lines and arcs. Where the calipers could not reach between ribs, I took measurements from accessible faces and subtracted the offsets to locate the hidden features. The curved underside of the B Button and its internal ribs made these direct measurements difficult."
       ],
       "id": "measurements"
+    },
+    {
+      "id": "input-controls",
+      "heading": "Modeling the input controls",
+      "paragraphs": [
+        "In addition to the B Button, I modeled the D-Pad Button and Home Button Backing. The D-Pad Button has a cross-shaped face, while the backing sits behind the central controls. Our assembly bill of materials identifies both parts."
+      ]
+    },
+    {
+      "id": "internal-components",
+      "heading": "Modeling components inside the controller",
+      "paragraphs": [
+        "I modeled the Battery Coil, Circuit Board and Speaker in SOLIDWORKS. The full assembly places these models alongside the rest of the team's parts. I also produced the dimensioned drawing for the Battery Coil."
+      ]
     },
     {
       "heading": "Checking one drop orientation",
@@ -98,6 +113,98 @@
       "alt": "Stress plot of the simplified Wii Remote shell with a color scale and a localized stress concentration.",
       "caption": "The full color scale accompanies this von Mises stress plot for one modeled 2 m drop orientation.",
       "section": "drop-simulation"
+    },
+    {
+      "path": "assets/images/wii-remote/d-pad-button.png",
+      "width": 367,
+      "height": 325,
+      "variants": [
+        {
+          "path": "assets/images/wii-remote/d-pad-button-367.webp",
+          "width": 367
+        }
+      ],
+      "alt": "SOLIDWORKS rendering of the cross-shaped Wii Remote D-Pad Button.",
+      "caption": "I modeled the D-Pad Button, identified as item 2 on the assembly BOM.",
+      "section": "input-controls"
+    },
+    {
+      "path": "assets/images/wii-remote/battery-coil.png",
+      "width": 381,
+      "height": 373,
+      "variants": [
+        {
+          "path": "assets/images/wii-remote/battery-coil-381.webp",
+          "width": 381
+        }
+      ],
+      "alt": "SOLIDWORKS rendering of a metal battery coil with two spring sections.",
+      "caption": "I modeled the Battery Coil and prepared its dimensioned drawing. It is item 12 on the assembly BOM.",
+      "section": "internal-components"
+    },
+    {
+      "path": "assets/images/wii-remote/circuit-board.png",
+      "width": 457,
+      "height": 325,
+      "variants": [
+        {
+          "path": "assets/images/wii-remote/circuit-board-457.webp",
+          "width": 457
+        }
+      ],
+      "alt": "SOLIDWORKS rendering of the green Wii Remote Circuit Board and mounted components.",
+      "caption": "I modeled the Circuit Board, item 3 on the assembly BOM.",
+      "section": "internal-components"
+    },
+    {
+      "path": "assets/images/wii-remote/home-button-backing.png",
+      "width": 330,
+      "height": 266,
+      "variants": [
+        {
+          "path": "assets/images/wii-remote/home-button-backing-330.webp",
+          "width": 330
+        }
+      ],
+      "alt": "SOLIDWORKS rendering of the Home Button Backing with three recessed features.",
+      "caption": "I modeled the Home Button Backing, item 4 on the assembly BOM.",
+      "section": "input-controls"
+    },
+    {
+      "path": "assets/images/wii-remote/speaker.png",
+      "width": 444,
+      "height": 292,
+      "variants": [
+        {
+          "path": "assets/images/wii-remote/speaker-444.webp",
+          "width": 444
+        }
+      ],
+      "alt": "SOLIDWORKS rendering of the circular Wii Remote Speaker.",
+      "caption": "I modeled the Speaker, item 8 on the assembly BOM.",
+      "section": "internal-components"
+    },
+    {
+      "path": "assets/images/wii-remote/exploded-assembly-bom.png",
+      "width": 1103,
+      "height": 855,
+      "variants": [
+        {
+          "path": "assets/images/wii-remote/exploded-assembly-bom-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/wii-remote/exploded-assembly-bom-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/wii-remote/exploded-assembly-bom-1103.webp",
+          "width": 1103
+        }
+      ],
+      "alt": "Exploded drawing of the Wii Remote assembly with numbered parts and a full bill of materials.",
+      "caption": "Our team's exploded drawing and 24-item bill of materials identify the modeled components and their placement.",
+      "section": "molded-parts"
     }
   ],
   "related": [
