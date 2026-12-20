@@ -1,8 +1,8 @@
 {
   "slug": "air-piston-machining",
   "title": "Air Piston Manufacturing",
-  "takeaway": "I used milling, lathe turning and tapping to manufacture and assemble an air piston.",
-  "role": "Machining and assembly",
+  "takeaway": "I used milling, lathe turning and tapping to manufacture an air piston.",
+  "role": "Machining",
   "context": "Manufacturing project",
   "tools": [
     "Milling machine",
@@ -28,7 +28,7 @@
       "id": "assembled-piston",
       "heading": "Putting the parts together",
       "paragraphs": [
-        "I completed the manufactured piston assembly. The photos show the turned components and rod fitted into the machined block."
+        "The finished piston assembly is shown in the photos, with the turned components and rod fitted into the machined block."
       ]
     }
   ],
