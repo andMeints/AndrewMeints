@@ -1,0 +1,256 @@
+{
+  "slug": "aircraft-cfd",
+  "title": "Aircraft Design and Airfoil CFD",
+  "takeaway": "I performed an airfoil CFD study for our team's aircraft design and compared inviscid and viscous results with XFOIL reference data.",
+  "role": "CFD analysis and report writing",
+  "context": "Four-person fluid mechanics project",
+  "tools": [
+    "ANSYS Fluent",
+    "Fluid mechanics",
+    "XFOIL reference data"
+  ],
+  "date": "Spring 2026",
+  "sections": [
+    {
+      "id": "design-context",
+      "heading": "Defining an aircraft with the team",
+      "paragraphs": [
+        "Our ME3503 team designed a subsonic aircraft inspired by the P-51 Mustang. We worked together on initial aircraft sizing and estimates of lift, drag, propulsion and fuel consumption. The team selected a NACA 641-212 airfoil. My individual role beyond the shared design work was CFD and report writing."
+      ]
+    },
+    {
+      "id": "mesh-setup",
+      "heading": "Setting up the airfoil simulations",
+      "paragraphs": [
+        "I worked on the CFD study in ANSYS Fluent. We imported the NACA 641-212 geometry and used an unstructured triangular mesh with a denser structured quadrilateral region near the airfoil surface. I compared inviscid and viscous flow at angles of attack of 2°, 3° and 4°, for six simulations in total."
+      ]
+    },
+    {
+      "id": "convergence",
+      "heading": "Checking convergence",
+      "paragraphs": [
+        "The first set of runs used inviscid flow with the pressure-based SIMPLE solution method. We looked for residual errors dropping to 1 × 10⁻⁶ or leveling off. I also examined whether the lift and drag coefficient plots had stabilized before comparing the results."
+      ]
+    },
+    {
+      "id": "flow-contours",
+      "heading": "Reading velocity and pressure",
+      "paragraphs": [
+        "The two-degree inviscid velocity contour shows faster flow over the upper surface than underneath. The corresponding pressure contour shows a lower-pressure region over the upper surface. Together, the two fields illustrate how the modeled airfoil produces positive lift."
+      ]
+    },
+    {
+      "id": "coefficient-comparison",
+      "heading": "Comparing lift and drag",
+      "paragraphs": [
+        "The viscous simulations produced drag coefficients closer to the XFOIL reference data, while the inviscid lift curve followed the XFOIL comparison more closely in these runs. The study was run at Reynolds numbers between 50,000 and 100,000. Our team's estimated cruise Reynolds number was about 7 × 10⁶, so the CFD comparison was made in its own flow regime and does not directly validate full-scale cruise drag."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/images/aircraft-cfd/aircraft-concept-sketch.png",
+      "width": 1445,
+      "height": 821,
+      "variants": [
+        {
+          "path": "assets/images/aircraft-cfd/aircraft-concept-sketch-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/aircraft-cfd/aircraft-concept-sketch-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/aircraft-cfd/aircraft-concept-sketch-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Team layout sketch showing the wing and fuselage dimensions of the proposed aircraft.",
+      "caption": "Our team sketched the P-51-inspired aircraft and defined the design dimensions.",
+      "section": "design-context"
+    },
+    {
+      "path": "assets/images/aircraft-cfd/cfd-domain-mesh.png",
+      "width": 840,
+      "height": 850,
+      "variants": [
+        {
+          "path": "assets/images/aircraft-cfd/cfd-domain-mesh-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/aircraft-cfd/cfd-domain-mesh-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/aircraft-cfd/cfd-domain-mesh-840.webp",
+          "width": 840
+        }
+      ],
+      "alt": "Overall CFD mesh domain surrounding the airfoil.",
+      "caption": "The overall computational domain used for the team's airfoil CFD analysis.",
+      "section": "mesh-setup"
+    },
+    {
+      "path": "assets/images/aircraft-cfd/airfoil-near-wall-mesh.png",
+      "width": 1832,
+      "height": 768,
+      "variants": [
+        {
+          "path": "assets/images/aircraft-cfd/airfoil-near-wall-mesh-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/aircraft-cfd/airfoil-near-wall-mesh-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/aircraft-cfd/airfoil-near-wall-mesh-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Closer view of the triangular mesh and denser cells around the airfoil.",
+      "caption": "The mesh uses triangular cells in the domain and a denser structured layer near the airfoil surface.",
+      "section": "mesh-setup"
+    },
+    {
+      "path": "assets/images/aircraft-cfd/cfd-residuals.png",
+      "width": 1408,
+      "height": 757,
+      "variants": [
+        {
+          "path": "assets/images/aircraft-cfd/cfd-residuals-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/aircraft-cfd/cfd-residuals-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/aircraft-cfd/cfd-residuals-1400.webp",
+          "width": 1400
+        }
+      ],
+      "alt": "Residual error curves leveling off with iteration for inviscid flow at a two-degree angle of attack.",
+      "caption": "The residual plot for the two-degree inviscid case shows the error curves leveling off.",
+      "section": "convergence"
+    },
+    {
+      "path": "assets/images/aircraft-cfd/velocity-contour.png",
+      "width": 1310,
+      "height": 533,
+      "variants": [
+        {
+          "path": "assets/images/aircraft-cfd/velocity-contour-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/aircraft-cfd/velocity-contour-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/aircraft-cfd/velocity-contour-1310.webp",
+          "width": 1310
+        }
+      ],
+      "alt": "ANSYS Fluent velocity contour and color scale around the airfoil at two degrees angle of attack.",
+      "caption": "The inviscid two-degree velocity contour shows faster flow over the upper surface.",
+      "section": "flow-contours"
+    },
+    {
+      "path": "assets/images/aircraft-cfd/pressure-contour.png",
+      "width": 1192,
+      "height": 462,
+      "variants": [
+        {
+          "path": "assets/images/aircraft-cfd/pressure-contour-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/aircraft-cfd/pressure-contour-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/aircraft-cfd/pressure-contour-1192.webp",
+          "width": 1192
+        }
+      ],
+      "alt": "ANSYS Fluent pressure contour and color scale around the airfoil, with a blue zone over its upper surface.",
+      "caption": "The inviscid two-degree pressure field shows lower pressure on the upper side of the airfoil.",
+      "section": "flow-contours"
+    },
+    {
+      "path": "assets/images/aircraft-cfd/drag-coefficient-comparison.png",
+      "width": 1260,
+      "height": 822,
+      "variants": [
+        {
+          "path": "assets/images/aircraft-cfd/drag-coefficient-comparison-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/aircraft-cfd/drag-coefficient-comparison-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/aircraft-cfd/drag-coefficient-comparison-1260.webp",
+          "width": 1260
+        }
+      ],
+      "alt": "Plot comparing drag coefficients from XFOIL reference data and inviscid and viscous CFD simulations.",
+      "caption": "The viscous CFD drag results are closer to the XFOIL comparison data in this Reynolds-number range.",
+      "section": "coefficient-comparison"
+    },
+    {
+      "path": "assets/images/aircraft-cfd/lift-coefficient-comparison.png",
+      "width": 1248,
+      "height": 822,
+      "variants": [
+        {
+          "path": "assets/images/aircraft-cfd/lift-coefficient-comparison-480.webp",
+          "width": 480
+        },
+        {
+          "path": "assets/images/aircraft-cfd/lift-coefficient-comparison-800.webp",
+          "width": 800
+        },
+        {
+          "path": "assets/images/aircraft-cfd/lift-coefficient-comparison-1248.webp",
+          "width": 1248
+        }
+      ],
+      "alt": "Plot comparing lift coefficients from XFOIL reference data and inviscid and viscous CFD across three angles.",
+      "caption": "The report compares lift across two, three and four degrees. The inviscid curve follows the XFOIL reference more closely in these runs.",
+      "section": "coefficient-comparison"
+    }
+  ],
+  "related": [
+    "wii-remote"
+  ],
+  "hero": {
+    "path": "assets/images/aircraft-cfd/pressure-contour.png",
+    "repeat_in_section": true
+  },
+  "cover": {
+    "path": "assets/images/aircraft-cfd/velocity-contour.png",
+    "width": 1310,
+    "height": 533,
+    "variants": [
+      {
+        "path": "assets/images/aircraft-cfd/velocity-contour-480.webp",
+        "width": 480
+      },
+      {
+        "path": "assets/images/aircraft-cfd/velocity-contour-800.webp",
+        "width": 800
+      },
+      {
+        "path": "assets/images/aircraft-cfd/velocity-contour-1310.webp",
+        "width": 1310
+      }
+    ],
+    "alt": "ANSYS Fluent velocity contour and color scale around the airfoil at two degrees angle of attack.",
+    "caption": "The inviscid two-degree velocity contour shows faster flow over the upper surface."
+  }
+}
