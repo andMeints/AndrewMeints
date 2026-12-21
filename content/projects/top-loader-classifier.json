@@ -142,21 +142,21 @@
     }
   ],
   "cover": {
-    "path": "assets/images/top-loader-classifier/prototype-side.jpg",
+    "path": "assets/images/top-loader-classifier/enclosure-cad.jpg",
     "width": 1400,
-    "height": 1434,
+    "height": 1406,
     "variants": [
       {
-        "path": "assets/images/top-loader-classifier/prototype-side-480.webp",
+        "path": "assets/images/top-loader-classifier/enclosure-cad-480.webp",
         "width": 480
       },
       {
-        "path": "assets/images/top-loader-classifier/prototype-side-800.webp",
+        "path": "assets/images/top-loader-classifier/enclosure-cad-800.webp",
         "width": 800
       }
     ],
-    "alt": "Side view of the cardboard classifier with a pushbutton on the left and two readouts on the front.",
-    "caption": "The side view shows the control button and the two front display openings."
+    "alt": "Isometric CAD rendering of the enclosure with two guide rails, an actuator plate and two display openings.",
+    "caption": "The enclosure model locates the sliding gate, guides and display openings."
   },
   "related": [
     "lidar-occupancy"
