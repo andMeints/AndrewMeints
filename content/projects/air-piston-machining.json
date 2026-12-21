@@ -34,25 +34,25 @@
   ],
   "figures": [
     {
-      "path": "assets/images/air-piston-machining/assembled-piston.jpg",
-      "width": 1501,
-      "height": 2000,
+      "path": "assets/images/air-piston-machining/assembled-piston-hero-crop.png",
+      "width": 1050,
+      "height": 1490,
       "variants": [
         {
-          "path": "assets/images/air-piston-machining/assembled-piston-480.webp",
+          "path": "assets/images/air-piston-machining/assembled-piston-hero-crop-480.webp",
           "width": 480
         },
         {
-          "path": "assets/images/air-piston-machining/assembled-piston-800.webp",
+          "path": "assets/images/air-piston-machining/assembled-piston-hero-crop-800.webp",
           "width": 800
         },
         {
-          "path": "assets/images/air-piston-machining/assembled-piston-1400.webp",
-          "width": 1400
+          "path": "assets/images/air-piston-machining/assembled-piston-hero-crop-1050.webp",
+          "width": 1050
         }
       ],
-      "alt": "Assembled air piston project with the rod extending from a rectangular machined block.",
-      "caption": "The assembled air piston project with the rod and turned components fitted into the machined block.",
+      "alt": "Close-up photograph of the assembled air piston, showing the complete machined block and rod connection.",
+      "caption": "A closer view of the assembled piston highlights the machined block and the connection to the rod.",
       "section": "assembled-piston"
     },
     {
@@ -170,7 +170,28 @@
     "cnc-machining"
   ],
   "hero": {
+    "path": "assets/images/air-piston-machining/assembled-piston-hero-crop.png",
+    "repeat_in_section": false
+  },
+  "cover": {
     "path": "assets/images/air-piston-machining/assembled-piston.jpg",
-    "repeat_in_section": true
+    "width": 1501,
+    "height": 2000,
+    "variants": [
+      {
+        "path": "assets/images/air-piston-machining/assembled-piston-480.webp",
+        "width": 480
+      },
+      {
+        "path": "assets/images/air-piston-machining/assembled-piston-800.webp",
+        "width": 800
+      },
+      {
+        "path": "assets/images/air-piston-machining/assembled-piston-1400.webp",
+        "width": 1400
+      }
+    ],
+    "alt": "Assembled air piston project with the rod extending from a rectangular machined block.",
+    "caption": "The assembled air piston project with the rod and turned components fitted into the machined block."
   }
 }
