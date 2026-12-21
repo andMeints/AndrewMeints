@@ -320,22 +320,17 @@ def home_contents(profile, projects, href, links):
 
 
 def case_cad(project, href):
-    models = project.get("cad_files", [])
-    if not models:
-        return ""
-    links = []
     previews = []
-    for model in models:
+    for model in project.get("cad_files", []):
         suffix = PurePosixPath(model["path"]).suffix.lower()
-        label = escape(model["label"])
-        path = escape(href(model["path"]))
-        links.append(f'<li><a href="{path}" download>{label} ({suffix[1:].upper()})</a></li>')
         if suffix == ".stl":
+            label = escape(model["label"])
+            path = escape(href(model["path"]))
             units = escape(model.get("units", "Units not encoded in STL"))
             previews.append(f'<option value="{path}" data-units="{units}">{label}</option>')
     if not previews:
-        return f'<section class="case-section"><h2>CAD files</h2><ul>{"".join(links)}</ul></section>'
-    return render("cad-viewer", options="".join(previews), downloads="".join(links))
+        return ""
+    return render("cad-viewer", options="".join(previews))
 
 
 def case_contents(project, projects, href, links):

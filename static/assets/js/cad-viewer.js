@@ -249,7 +249,7 @@
         status.textContent = "Ready: " + option.textContent + ". " + option.dataset.units + ".";
       } catch (error) {
         if (error.name === "AbortError" || controller !== request) return;
-        status.textContent = "3D preview unavailable. " + error.message + " Model downloads are available below.";
+        status.textContent = "3D preview unavailable. " + error.message + " Try reloading the page in a browser that supports WebGL.";
       }
     }
 
@@ -328,7 +328,7 @@
       event.preventDefault();
       loaded = false;
       enableControls(false);
-      status.textContent = "The 3D renderer stopped. Reload the page to restore the viewer, or use the download links below.";
+      status.textContent = "The 3D renderer stopped. Reload the page to restore the viewer.";
     });
 
     enableControls(false);

@@ -66,9 +66,6 @@
   font-size: .9rem;
 }
 .cad-viewer .cad-status { color: var(--night-text); }
-.cad-section > h3 { margin-top: 1.3rem; }
-.cad-downloads { padding-left: 1.2rem; }
-.cad-downloads li { margin: .35rem 0; }
 
 @media (max-width: 639px) {
   .cad-canvas { height: clamp(17rem, 85vw, 22rem); }
