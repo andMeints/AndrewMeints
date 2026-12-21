@@ -1,0 +1,78 @@
+/* Private CAD previews share the portfolio's existing case layout. */
+.cad-viewer {
+  min-width: 0;
+  margin-top: 1.1rem;
+  padding: clamp(.8rem, 2.4vw, 1.6rem);
+  border: 1px solid var(--night-line);
+  border-radius: 12px;
+  background: var(--night);
+  color: var(--night-text);
+}
+
+.cad-viewer [hidden] { display: none !important; }
+
+.cad-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .8rem;
+  margin: 0 0 .9rem;
+}
+
+.cad-model-picker {
+  display: grid;
+  flex: 1 1 14rem;
+  min-width: 0;
+  gap: .28rem;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.cad-toolbar select, .cad-controls button {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .5rem .65rem;
+  border: 1px solid var(--night-line);
+  border-radius: 5px;
+  background: var(--night-inset);
+  color: var(--night-text);
+  font: inherit;
+}
+
+.cad-toolbar select { width: 100%; color-scheme: dark; }
+.cad-controls { display: flex; flex-wrap: wrap; gap: .35rem; }
+.cad-controls button { cursor: pointer; font-size: .9rem; }
+.cad-controls button:hover, .cad-controls button[aria-pressed="true"] { background: #385080; }
+.cad-controls button:disabled { cursor: default; opacity: .6; }
+.cad-viewer :focus-visible { outline-color: #c5d4ff; }
+
+.cad-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(20rem, 53vw, 31rem);
+  border: 1px solid var(--night-line);
+  border-radius: 7px;
+  background: #171d28;
+  cursor: grab;
+  touch-action: none;
+}
+
+.cad-canvas:active { cursor: grabbing; }
+.cad-viewer .cad-instructions, .cad-viewer .cad-status {
+  max-width: 72ch;
+  margin-top: .75rem;
+  color: var(--night-secondary);
+  font-size: .9rem;
+}
+.cad-viewer .cad-status { color: var(--night-text); }
+.cad-section > h3 { margin-top: 1.3rem; }
+.cad-downloads { padding-left: 1.2rem; }
+.cad-downloads li { margin: .35rem 0; }
+
+@media (max-width: 639px) {
+  .cad-canvas { height: clamp(17rem, 85vw, 22rem); }
+  .cad-toolbar { align-items: stretch; }
+  .cad-controls { flex: 1 1 100%; }
+  .cad-controls button { flex: 1 1 auto; }
+}

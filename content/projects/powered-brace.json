@@ -84,5 +84,28 @@
   "hero": {
     "path": "assets/images/powered-brace/brace-assembly.jpg",
     "repeat_in_section": true
-  }
+  },
+  "cad_section_after": "fit-check",
+  "cad_files": [
+    {
+      "label": "Hip lower arm 2 (hip only)",
+      "path": "assets/cad/powered-brace/hip-lower-arm-hip-only.stl"
+    },
+    {
+      "label": "Adjusted ICRA X8-Pro parts",
+      "path": "assets/cad/powered-brace/adjusted-icra-parts.stl"
+    },
+    {
+      "label": "Hip lower arm (exterior adjustment)",
+      "path": "assets/cad/powered-brace/hip-lower-arm-exterior.stl"
+    },
+    {
+      "label": "Knee lower arm",
+      "path": "assets/cad/powered-brace/knee-lower-arm.stl"
+    },
+    {
+      "label": "Knee stator mount",
+      "path": "assets/cad/powered-brace/knee-stator-mount.stl"
+    }
+  ]
 }

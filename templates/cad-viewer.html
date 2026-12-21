@@ -1,0 +1,22 @@
+<section class="case-section cad-section" id="interactive-cad">
+  <h2>Interactive CAD models</h2>
+  <div class="cad-viewer" data-cad-viewer>
+    <div class="cad-interface" hidden>
+      <div class="cad-toolbar">
+        <label class="cad-model-picker">Model <select data-model-select>$options</select></label>
+        <div class="cad-controls" aria-label="Model view controls">
+          <button type="button" data-cad-action="zoom-in">Zoom in</button>
+          <button type="button" data-cad-action="zoom-out">Zoom out</button>
+          <button type="button" data-cad-action="pan" aria-pressed="false">Pan</button>
+          <button type="button" data-cad-action="reset">Reset view</button>
+        </div>
+      </div>
+      <canvas class="cad-canvas" tabindex="0" role="region" aria-label="Interactive three-dimensional model" aria-describedby="cad-view-help">Your browser does not support canvas.</canvas>
+      <p class="cad-instructions" id="cad-view-help">Drag to rotate. Right-drag or select Pan to move the model. Use the zoom buttons, pinch, or scroll while focused. Keyboard: arrows rotate, Shift+arrows pan, +/− zoom and Home resets.</p>
+      <p class="cad-status" data-cad-status role="status" aria-live="polite">Model loads when the viewer comes into view.</p>
+    </div>
+    <noscript><p>JavaScript is required to rotate models in this preview. Model files are available below.</p></noscript>
+  </div>
+  <h3>Model files</h3>
+  <ul class="cad-downloads">$downloads</ul>
+</section>

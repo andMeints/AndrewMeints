@@ -22,6 +22,8 @@ RESUME = "assets/andrew-meints-resume.pdf"
 MEDIA_TYPES = {".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
 SITE_CSS = "assets/css/site.css"
 MOTION_CSS = "assets/css/motion.css"
+CAD_CSS = "assets/css/cad-viewer.css"
+CAD_JS = "assets/js/cad-viewer.js"
 SITE_JS = "assets/js/site.js"
 YOUTUBE_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 CAD_TYPES = {".glb", ".stl", ".step", ".stp", ".3mf"}
@@ -177,6 +179,12 @@ def validate_content():
         for model in array(project.get("cad_files", []), f"{slug} CAD files"):
             nonempty_text(model["label"], "CAD file label")
             assets.add(asset_path(model["path"], f"assets/cad/{slug}/", CAD_TYPES))
+            if "units" in model:
+                nonempty_text(model["units"], "CAD units")
+        if "cad_section_after" in project:
+            target_section = nonempty_text(project["cad_section_after"], "CAD section placement")
+            if target_section not in section_ids:
+                raise ValueError(f"{slug} CAD section refers to unknown section: {target_section!r}")
         if "evidence_table" in project:
             table = project["evidence_table"]
             nonempty_text(table["heading"], "evidence heading")
@@ -311,6 +319,25 @@ def home_contents(profile, projects, href, links):
                   entries="".join(entries), intro_figure=intro_figure)
 
 
+def case_cad(project, href):
+    models = project.get("cad_files", [])
+    if not models:
+        return ""
+    links = []
+    previews = []
+    for model in models:
+        suffix = PurePosixPath(model["path"]).suffix.lower()
+        label = escape(model["label"])
+        path = escape(href(model["path"]))
+        links.append(f'<li><a href="{path}" download>{label} ({suffix[1:].upper()})</a></li>')
+        if suffix == ".stl":
+            units = escape(model.get("units", "Units not encoded in STL"))
+            previews.append(f'<option value="{path}" data-units="{units}">{label}</option>')
+    if not previews:
+        return f'<section class="case-section"><h2>CAD files</h2><ul>{"".join(links)}</ul></section>'
+    return render("cad-viewer", options="".join(previews), downloads="".join(links))
+
+
 def case_contents(project, projects, href, links):
     hero_settings = project.get("hero", {})
     hero_path = hero_settings.get("path")
@@ -339,6 +366,7 @@ def case_contents(project, projects, href, links):
                         f'<table class="evidence-table" aria-labelledby="evidence-heading">{table_body}</section>')
 
     sections = []
+    cad_section = case_cad(project, href)
     first_image = hero is None
     for section in project["sections"]:
         paragraphs = "".join(f"<p>{escape(paragraph)}</p>" for paragraph in section.get("paragraphs", []))
@@ -357,6 +385,9 @@ def case_contents(project, projects, href, links):
         sections.append(f'<section class="case-section" id="case-{escape(section["id"])}">'
                         f'<h2>{escape(section["heading"])}</h2><div class="{layout_class}">'
                         f'<div class="case-copy">{paragraphs}</div>{figures}</div></section>')
+        if project.get("cad_section_after") == section["id"]:
+            sections.append(cad_section)
+            cad_section = ""
 
     videos = []
     for video in project.get("videos", []):
@@ -373,15 +404,6 @@ def case_contents(project, projects, href, links):
     video_section = ""
     if videos:
         video_section = f'<section class="case-section"><h2>Project video</h2>{"".join(videos)}</section>'
-
-    cad_links = []
-    for model in project.get("cad_files", []):
-        file_type = PurePosixPath(model["path"]).suffix[1:].upper()
-        cad_links.append(f'<li><a href="{escape(href(model["path"]))}" download>'
-                         f'{escape(model["label"])} ({file_type})</a></li>')
-    cad_section = ""
-    if cad_links:
-        cad_section = f'<section class="case-section"><h2>CAD files</h2><ul>{"".join(cad_links)}</ul></section>'
 
     metadata = {
         "Role": project["role"],
@@ -433,11 +455,11 @@ def generate(staging, preview, base):
     sources = [static]
     if preview:
         sources.insert(0, ROOT.parent / "ReviewAssets")
-    copy_assets(staging, [static], {SITE_CSS, MOTION_CSS, SITE_JS})
+    copy_assets(staging, [static], {SITE_CSS, MOTION_CSS, SITE_JS, CAD_CSS, CAD_JS})
     copy_assets(staging, sources, assets)
     css = (staging / SITE_CSS).read_text(encoding="utf-8")
 
-    def make_page(directory, title, description, kind, contents):
+    def make_page(directory, title, description, kind, contents, cad_enabled=False):
         def href(target):
             return relative(directory, target)
 
@@ -445,6 +467,8 @@ def generate(staging, preview, base):
         page = render("layout", title=escape(title), description=escape(description),
                       stylesheet=escape(href(SITE_CSS)), motion_stylesheet=escape(href(MOTION_CSS)),
                       script=escape(href(SITE_JS)),
+                      cad_head=(f'<link rel="stylesheet" href="{escape(href(CAD_CSS))}">'
+                                f'<script src="{escape(href(CAD_JS))}" defer></script>' if cad_enabled else ""),
                       robots="noindex, nofollow" if preview else "index, follow",
                       main_class=kind, header=render("header", **links), footer=render("footer", **links),
                       content=contents(href, links))
@@ -459,7 +483,8 @@ def generate(staging, preview, base):
                                       mailto=escape("mailto:" + profile["email"])))
     for slug, project in projects.items():
         make_page(project_route(slug), f'{project["title"]} | {name}', project["takeaway"], "project-page",
-                  lambda href, links: case_contents(project, projects, href, links))
+                  lambda href, links: case_contents(project, projects, href, links),
+                  cad_enabled=any(model["path"].endswith(".stl") for model in project.get("cad_files", [])))
     error_links = page_links(profile, lambda target: base + target)
     write(staging / "404.html", render("error", **error_links, css=css,
                                       header=render("header", **error_links), footer=render("footer", **error_links)))

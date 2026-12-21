@@ -55,5 +55,12 @@
   "hero": {
     "path": "assets/images/motor-stand/fixture.jpg",
     "repeat_in_section": true
-  }
+  },
+  "cad_section_after": "motor-removal",
+  "cad_files": [
+    {
+      "label": "X8-Pro motor stand",
+      "path": "assets/cad/motor-stand/x8-pro-stand.stl"
+    }
+  ]
 }
