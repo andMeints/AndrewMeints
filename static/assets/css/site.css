@@ -425,6 +425,25 @@ figcaption { margin-top: .52rem; color: var(--secondary); font-size: .9rem; }
 
 .evidence-table { margin-top: 1rem; border-spacing: .45rem; text-align: start; }
 .evidence-table th, .evidence-table td { padding: .35rem; text-align: start; vertical-align: top; }
+#case-gate-calibration .evidence-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+#case-gate-calibration .evidence-table caption {
+  padding-block: .5rem;
+  font-weight: 650;
+  text-align: start;
+}
+#case-gate-calibration .evidence-table :is(th, td) {
+  padding: .6rem .75rem;
+  border-block-end: 1px solid var(--line);
+  text-align: end;
+}
+#case-gate-calibration .evidence-table thead th {
+  background: var(--surface-muted);
+  vertical-align: bottom;
+}
 .contact-links { padding: 0; margin-block: 1.25rem; list-style: none; }
 .site-footer { border-block-start: 1px solid var(--night-line); background: #0b0c0e; }
 .footer-inner { padding-block: clamp(1.65rem, 4vw, 3rem); }

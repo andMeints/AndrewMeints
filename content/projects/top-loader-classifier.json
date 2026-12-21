@@ -32,6 +32,13 @@
       "id": "stepped-gate"
     },
     {
+      "id": "gate-calibration",
+      "heading": "Calibrating the gate",
+      "paragraphs": [
+        "I tested holders of known thickness and recorded the actuator command pulse width for the opening that allowed each holder to slide through. The pulse width, measured in microseconds (µs), sets the actuator's calibrated gate position. The device identifies holder size from the opening through which it falls; the ultrasonic sensor detects the drop."
+      ]
+    },
+    {
       "id": "readout",
       "heading": "Reading the result",
       "paragraphs": [
@@ -41,7 +48,7 @@
     {
       "heading": "Checking the prototype",
       "paragraphs": [
-        "I tested holders of known sizes and recorded the actuator setting that let each one slide through. The gate waits for a clear opening so it can close without catching a holder or another object in its path. I calibrated this prototype for six known sizes."
+        "I tested the prototype using holders of the six known sizes. The gate waits for a clear opening so it can close without catching a holder or another object in its path."
       ],
       "id": "prototype-check"
     }
@@ -98,8 +105,8 @@
         }
       ],
       "alt": "Slim linear actuator with a black motor housing and metal extension arm.",
-      "caption": "The linear actuator changes the width of the gate opening.",
-      "section": "stepped-gate"
+      "caption": "The actuator moves the gate to the opening calibrated for each command pulse width.",
+      "section": "gate-calibration"
     },
     {
       "path": "assets/images/top-loader-classifier/ultrasonic-sensor.jpg",
@@ -166,7 +173,7 @@
   },
   "evidence_table": {
     "heading": "Recorded gate calibration settings",
-    "section": "stepped-gate",
+    "section": "gate-calibration",
     "headers": [
       "Holder size (pt)",
       "Actuator pulse width (µs)"

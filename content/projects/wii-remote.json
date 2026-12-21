@@ -212,25 +212,25 @@
   ],
   "date": "Fall 2026",
   "cover": {
-    "path": "assets/images/wii-remote/trigger-underside.jpg",
-    "width": 1400,
-    "height": 1449,
+    "path": "assets/images/wii-remote/assembled-remote.jpg",
+    "width": 1032,
+    "height": 1600,
     "variants": [
       {
-        "path": "assets/images/wii-remote/trigger-underside-480.webp",
+        "path": "assets/images/wii-remote/assembled-remote-480.webp",
         "width": 480
       },
       {
-        "path": "assets/images/wii-remote/trigger-underside-800.webp",
+        "path": "assets/images/wii-remote/assembled-remote-800.webp",
         "width": 800
       },
       {
-        "path": "assets/images/wii-remote/trigger-underside-1400.webp",
-        "width": 1400
+        "path": "assets/images/wii-remote/assembled-remote-1032.webp",
+        "width": 1032
       }
     ],
-    "alt": "Underside rendering of the B trigger showing molded ribs, posts and a curved outer edge.",
-    "caption": "The B trigger underside shows the ribs and recesses I measured using offsets from accessible surfaces."
+    "alt": "SOLIDWORKS rendering of the assembled Wii Remote standing upright.",
+    "caption": "I assembled this SOLIDWORKS model from the parts our four-person team modeled."
   },
   "videos": [
     {

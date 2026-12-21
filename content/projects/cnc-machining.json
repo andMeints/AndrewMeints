@@ -108,5 +108,22 @@
   "hero": {
     "path": "assets/images/cnc-machining/aluminum-contours.jpg",
     "repeat_in_section": true
+  },
+  "cover": {
+    "path": "assets/images/cnc-machining/circular-pocket-card.png",
+    "width": 795,
+    "height": 596,
+    "variants": [
+      {
+        "path": "assets/images/cnc-machining/circular-pocket-card-480.webp",
+        "width": 480
+      },
+      {
+        "path": "assets/images/cnc-machining/circular-pocket-card-795.webp",
+        "width": 795
+      }
+    ],
+    "alt": "Machined RenShape block with a circular pocket around a raised cross and engraved initials on the front face.",
+    "caption": "The first RenShape part combines a milled pocket, a raised cross and engraving on a second face."
   }
 }
