@@ -242,5 +242,28 @@
   "hero": {
     "path": "assets/images/wii-remote/assembled-remote.jpg",
     "repeat_in_section": false
-  }
+  },
+  "cad_section_after": "internal-components",
+  "cad_files": [
+    {
+      "label": "B Button",
+      "path": "assets/cad/wii-remote/b-button.stl"
+    },
+    {
+      "label": "Circuit Board",
+      "path": "assets/cad/wii-remote/circuit-board.stl"
+    },
+    {
+      "label": "D-Pad Button",
+      "path": "assets/cad/wii-remote/d-pad-button.stl"
+    },
+    {
+      "label": "Battery Coil",
+      "path": "assets/cad/wii-remote/battery-coil.stl"
+    },
+    {
+      "label": "Home Button Backing (Minus/Home/Plus Rubber)",
+      "path": "assets/cad/wii-remote/home-button-backing.stl"
+    }
+  ]
 }
