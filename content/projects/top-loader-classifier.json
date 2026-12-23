@@ -24,7 +24,7 @@
         "I designed a gate with six calibrated openings spanning 20–130 pt. One point (pt) is 0.001 in. A linear actuator opens the gate one step at a time. The first opening the holder falls through identifies its size."
       ],
       "steps": [
-        "Press the button to open the gate one step at a time.",
+        "Press the button once to start the automatic sequence of gate openings.",
         "Detect the holder with the ultrasonic sensor when it falls through.",
         "Show the holder size on the seven-segment display and add one to that size’s count on the LCD.",
         "Wait until the user removes the holder and the sensor sees a clear opening. Close the gate for the next holder."
@@ -48,7 +48,7 @@
     {
       "heading": "Checking the prototype",
       "paragraphs": [
-        "I tested the prototype using holders of the six known sizes. The gate waits for a clear opening so it can close without catching a holder or another object in its path."
+        "I tested the prototype using holders of the six known sizes. The gate stays open until the ultrasonic sensor indicates the holder has been removed, reducing the chance of closing on it."
       ],
       "id": "prototype-check"
     }
