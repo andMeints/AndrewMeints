@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I used a stepped gate to classify rigid sports card holders by thickness and count six sizes.">
+  <meta name="robots" content="index, follow">
+  <title>Top Loader Classifier | Andrew Meints</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/motion.css">
+  <script src="../../assets/js/site.js" defer></script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <nav class="shell header-inner" aria-label="Main navigation">
+    <a class="brand" href="../../">Andrew Meints</a>
+    <a class="button header-resume" href="../../assets/andrew-meints-resume.pdf">View Résumé</a>
+    <div class="header-links">
+      <a href="../../#skills">Skills</a>
+      <a href="../../#projects">Projects</a>
+      <a href="../../contact/">Contact Me</a>
+    </div>
+  </nav>
+</header>
+
+  <main class="shell project-page" id="main" tabindex="-1">
+    <article class="case">
+  <a class="back-link" href="../../#projects">All projects</a>
+  <header class="case-heading">
+    <h1>Top Loader Classifier</h1>
+    <p class="lede">I used a stepped gate to classify rigid sports card holders by thickness and count six sizes.</p>
+    <dl class="case-meta"><div><dt>Role</dt><dd>Solo design, fabrication and programming</dd></div><div><dt>Team context</dt><dd>Individual project</dd></div><div><dt>Tools</dt><dd>SOLIDWORKS, Arduino, 3D printing</dd></div><div><dt>Date</dt><dd>Spring 2025</dd></div></dl>
+  </header>
+  <figure class="figure project-hero" style="--measure: 1400px; --image-ratio: 1.16666667"><a href="../../assets/images/top-loader-classifier/prototype.jpg" aria-label="Open full-size image: Cardboard prototype on a table with guide rails, a gate actuator and two front display openings."><picture><source type="image/webp" srcset="../../assets/images/top-loader-classifier/prototype-480.webp 480w, ../../assets/images/top-loader-classifier/prototype-800.webp 800w" sizes="(min-width: 1320px) 1220px, 92vw"><img src="../../assets/images/top-loader-classifier/prototype.jpg" alt="Cardboard prototype on a table with guide rails, a gate actuator and two front display openings." width="1400" height="1200" fetchpriority="high"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The working prototype guides the holder toward the actuator-controlled gate. The front openings hold the size display and the inventory LCD.</figcaption></figure>
+  <section class="case-section" id="case-sensor"><h2>The sensor could see a drop</h2><div class="case-layout case-layout-with-figures"><div class="case-copy"><p>A top loader is a rigid holder that protects a sports card. I wanted to sort and count the holders my dad and I collect. The ultrasonic sensor could detect when a holder passed through an opening. It lacked the precision to measure thickness directly.</p></div><div class="supporting-figures"><figure class="figure " style="--measure: 1400px; --image-ratio: 1.18946474"><a href="../../assets/images/top-loader-classifier/ultrasonic-sensor.jpg" aria-label="Open full-size image: Blue ultrasonic sensor board with two round transducers."><picture><source type="image/webp" srcset="../../assets/images/top-loader-classifier/ultrasonic-sensor-480.webp 480w, ../../assets/images/top-loader-classifier/ultrasonic-sensor-800.webp 800w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/top-loader-classifier/ultrasonic-sensor.jpg" alt="Blue ultrasonic sensor board with two round transducers." width="1400" height="1177" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The ultrasonic sensor detects a holder after it falls through the gate.</figcaption></figure></div></div></section><section class="case-section" id="case-stepped-gate"><h2>I made the opening do the measuring</h2><div class="case-layout case-layout-with-figures"><div class="case-copy"><p>I designed a gate with six calibrated openings spanning 20–130 pt. One point (pt) is 0.001 in. A linear actuator opens the gate one step at a time. The first opening the holder falls through identifies its size.</p><ol><li>Press the button once to start the automatic sequence of gate openings.</li><li>Detect the holder with the ultrasonic sensor when it falls through.</li><li>Show the holder size on the seven-segment display and add one to that size’s count on the LCD.</li><li>Wait until the user removes the holder and the sensor sees a clear opening. Close the gate for the next holder.</li></ol></div><div class="supporting-figures"><figure class="figure " style="--measure: 1400px; --image-ratio: 0.99573257"><a href="../../assets/images/top-loader-classifier/enclosure-cad.jpg" aria-label="Open full-size image: Isometric CAD rendering of the enclosure with two guide rails, an actuator plate and two display openings."><picture><source type="image/webp" srcset="../../assets/images/top-loader-classifier/enclosure-cad-480.webp 480w, ../../assets/images/top-loader-classifier/enclosure-cad-800.webp 800w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/top-loader-classifier/enclosure-cad.jpg" alt="Isometric CAD rendering of the enclosure with two guide rails, an actuator plate and two display openings." width="1400" height="1406" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The enclosure model locates the sliding gate, guides and display openings.</figcaption></figure></div></div></section><section class="case-section" id="case-gate-calibration"><h2>Calibrating the gate</h2><div class="case-layout case-layout-with-figures"><div class="case-copy"><p>I tested holders of known thickness and recorded the actuator command pulse width for the opening that allowed each holder to slide through. The pulse width, measured in microseconds (µs), sets the actuator&#x27;s calibrated gate position. The device identifies holder size from the opening through which it falls; the ultrasonic sensor detects the drop.</p><table class="evidence-table"><caption>Recorded gate calibration settings</caption><thead><tr><th scope="col">Holder size (pt)</th><th scope="col">Actuator pulse width (µs)</th></tr></thead><tbody><tr><th scope="row">20</th><td>1,030</td></tr><tr><th scope="row">55</th><td>1,036</td></tr><tr><th scope="row">79</th><td>1,042</td></tr><tr><th scope="row">100</th><td>1,044</td></tr><tr><th scope="row">120</th><td>1,046</td></tr><tr><th scope="row">130</th><td>1,050</td></tr></tbody></table></div><div class="supporting-figures"><figure class="figure " style="--measure: 926px; --image-ratio: 0.57875000"><a href="../../assets/images/top-loader-classifier/linear-actuator.jpg" aria-label="Open full-size image: Slim linear actuator with a black motor housing and metal extension arm."><picture><source type="image/webp" srcset="../../assets/images/top-loader-classifier/linear-actuator-480.webp 480w, ../../assets/images/top-loader-classifier/linear-actuator-800.webp 800w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/top-loader-classifier/linear-actuator.jpg" alt="Slim linear actuator with a black motor housing and metal extension arm." width="926" height="1600" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The actuator moves the gate to the opening calibrated for each command pulse width.</figcaption></figure></div></div></section><section class="case-section" id="case-readout"><h2>Reading the result</h2><div class="case-layout case-layout-with-figures"><div class="case-copy"><p>The seven-segment display shows the size of the holder that just passed through. The LCD keeps a running count for each of the six sizes.</p></div><div class="supporting-figures"><figure class="figure " style="--measure: 1093px; --image-ratio: 0.68312500"><a href="../../assets/images/top-loader-classifier/display-electronics.jpg" aria-label="Open full-size image: Arduino wired to a breadboard with an LCD and a four-digit seven-segment display."><picture><source type="image/webp" srcset="../../assets/images/top-loader-classifier/display-electronics-480.webp 480w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/top-loader-classifier/display-electronics.jpg" alt="Arduino wired to a breadboard with an LCD and a four-digit seven-segment display." width="1093" height="1600" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The LCD shows the running inventory. The seven-segment display shows the size of the latest holder.</figcaption></figure></div></div></section><section class="case-section" id="case-prototype-check"><h2>Checking the prototype</h2><div class="case-layout"><div class="case-copy"><p>I tested the prototype using holders of the six known sizes. The gate stays open until the ultrasonic sensor indicates the holder has been removed, reducing the chance of closing on it.</p></div></div></section>
+  
+  <section class="case-section"><h2>Project video</h2><div class="video-card"><h3>Top loader classifier demonstration</h3><iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/4KROFte17G0" title="Top loader classifier demonstration" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="video-actions"><a href="https://youtu.be/4KROFte17G0">Watch on YouTube</a></div></div></section>
+  
+  <section class="case-section"><h2>Related work</h2><ul><li><a href="../lidar-occupancy/">LiDAR Room Occupancy Detection</a></li></ul></section>
+  <div class="actions"><a href="../../#projects">Back to projects</a></div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="shell footer-inner">
+    <span class="brand">Andrew Meints</span>
+    <nav aria-label="Footer">
+      <a href="../../contact/">Contact Me</a>
+      <a href="https://www.linkedin.com/in/andrew-meints/">LinkedIn</a>
+      <a href="../../assets/andrew-meints-resume.pdf">View Résumé</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

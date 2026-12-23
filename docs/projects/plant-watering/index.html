@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I split the base into eight printable pieces and used a dial to control how long the pump runs.">
+  <meta name="robots" content="index, follow">
+  <title>Automated Plant Watering System | Andrew Meints</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/motion.css">
+  <script src="../../assets/js/site.js" defer></script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <nav class="shell header-inner" aria-label="Main navigation">
+    <a class="brand" href="../../">Andrew Meints</a>
+    <a class="button header-resume" href="../../assets/andrew-meints-resume.pdf">View Résumé</a>
+    <div class="header-links">
+      <a href="../../#skills">Skills</a>
+      <a href="../../#projects">Projects</a>
+      <a href="../../contact/">Contact Me</a>
+    </div>
+  </nav>
+</header>
+
+  <main class="shell project-page" id="main" tabindex="-1">
+    <article class="case">
+  <a class="back-link" href="../../#projects">All projects</a>
+  <header class="case-heading">
+    <h1>Automated Plant Watering System</h1>
+    <p class="lede">I split the base into eight printable pieces and used a dial to control how long the pump runs.</p>
+    <dl class="case-meta"><div><dt>Role</dt><dd>Base design and pump controls</dd></div><div><dt>Team context</dt><dd>Four-person team</dd></div><div><dt>Tools</dt><dd>Onshape, MATLAB, Arduino, 3D printing</dd></div><div><dt>Date</dt><dd>Spring 2024</dd></div></dl>
+  </header>
+  <figure class="figure project-hero" style="--measure: 1200px; --image-ratio: 0.75000000"><a href="../../assets/images/plant-watering/assembled-watering.jpg" aria-label="Open full-size image: Assembled watering prototype with a curved hose aimed over a pink grate on the reservoir base."><picture><source type="image/webp" srcset="../../assets/images/plant-watering/assembled-watering-480.webp 480w, ../../assets/images/plant-watering/assembled-watering-800.webp 800w, ../../assets/images/plant-watering/assembled-watering-1200.webp 1200w" sizes="(min-width: 1320px) 1220px, 92vw"><img src="../../assets/images/plant-watering/assembled-watering.jpg" alt="Assembled watering prototype with a curved hose aimed over a pink grate on the reservoir base." width="1200" height="1600" fetchpriority="high"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The assembled prototype keeps the hose aimed over the pot support and the reservoir under the base.</figcaption></figure>
+  <section class="case-section" id="case-base-design"><h2>Fitting the base to the printer</h2><div class="case-layout case-layout-with-figures"><div class="case-copy"><p>We designed a system that waters a potted plant on a schedule. Its base had to support the pot and make room for the reservoir, pump and controls. The printer had a 6 × 6 in. build plate. I split the base into eight interlocking pieces so the team could print each piece and assemble the larger base afterward.</p></div><div class="supporting-figures"><figure class="figure " style="--measure: 1400px; --image-ratio: 1.18143460"><a href="../../assets/images/plant-watering/concept-sketch.jpg" aria-label="Open full-size image: Annotated concept sketch of a potted plant on a stand with a flexible hose and reservoir."><picture><source type="image/webp" srcset="../../assets/images/plant-watering/concept-sketch-480.webp 480w, ../../assets/images/plant-watering/concept-sketch-800.webp 800w, ../../assets/images/plant-watering/concept-sketch-1400.webp 1400w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/plant-watering/concept-sketch.jpg" alt="Annotated concept sketch of a potted plant on a stand with a flexible hose and reservoir." width="1400" height="1185" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The early sketch locates the hose, plant support and water reservoir.</figcaption></figure><figure class="figure " style="--measure: 730px; --image-ratio: 0.45625000"><a href="../../assets/images/plant-watering/stand-model.jpg" aria-label="Open full-size image: Onshape model of the stand with its upright hose support and vented base."><picture><source type="image/webp" srcset="../../assets/images/plant-watering/stand-model-480.webp 480w, ../../assets/images/plant-watering/stand-model-730.webp 730w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/plant-watering/stand-model.jpg" alt="Onshape model of the stand with its upright hose support and vented base." width="730" height="1600" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The Onshape model shows how the support rises from the vented base to position the hose.</figcaption></figure></div></div></section><section class="case-section" id="case-water-dose"><h2>Setting the amount of water</h2><div class="case-layout case-layout-with-figures"><div class="case-copy"><p>I used the dial input to set the pump runtime at each scheduled watering. The user sets a dose by turning the dial, and the pump draws from the reservoir through the hose aimed above the grate. The dial changes how long the pump runs each time.</p></div><div class="supporting-figures"><figure class="figure " style="--measure: 974px; --image-ratio: 1.28326746"><a href="../../assets/images/plant-watering/pump-controls-test.png" aria-label="Open full-size image: Arduino and wired breadboard connected to a small water pump and two clear water containers."><picture><source type="image/webp" srcset="../../assets/images/plant-watering/pump-controls-test-480.webp 480w, ../../assets/images/plant-watering/pump-controls-test-800.webp 800w, ../../assets/images/plant-watering/pump-controls-test-974.webp 974w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/plant-watering/pump-controls-test.png" alt="Arduino and wired breadboard connected to a small water pump and two clear water containers." width="974" height="759" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The pump-control test setup connects the Arduino and dial to a small pump with tubing between two water containers.</figcaption></figure></div></div></section><section class="case-section" id="case-assembled-prototype"><h2>Taking the prototype to the showcase</h2><div class="case-layout case-layout-with-figures"><div class="case-copy"><p>We assembled the printed base and integrated the reservoir, hose and controls into a working prototype. The project was selected for Ohio State’s Fundamentals of Engineering Design Showcase. The prototype demonstrated scheduled watering with a user-adjustable runtime.</p></div><div class="supporting-figures"><figure class="figure " style="--measure: 1200px; --image-ratio: 0.75000000"><a href="../../assets/images/plant-watering/assembled-watering.jpg" aria-label="Open full-size image: Assembled watering prototype with a curved hose aimed over a pink grate on the reservoir base."><picture><source type="image/webp" srcset="../../assets/images/plant-watering/assembled-watering-480.webp 480w, ../../assets/images/plant-watering/assembled-watering-800.webp 800w, ../../assets/images/plant-watering/assembled-watering-1200.webp 1200w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/plant-watering/assembled-watering.jpg" alt="Assembled watering prototype with a curved hose aimed over a pink grate on the reservoir base." width="1200" height="1600" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The assembled prototype keeps the hose aimed over the pot support and the reservoir under the base.</figcaption></figure></div></div></section>
+  
+  
+  
+  <section class="case-section"><h2>Related work</h2><ul><li><a href="../top-loader-classifier/">Top Loader Classifier</a></li></ul></section>
+  <div class="actions"><a href="../../#projects">Back to projects</a></div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="shell footer-inner">
+    <span class="brand">Andrew Meints</span>
+    <nav aria-label="Footer">
+      <a href="../../contact/">Contact Me</a>
+      <a href="https://www.linkedin.com/in/andrew-meints/">LinkedIn</a>
+      <a href="../../assets/andrew-meints-resume.pdf">View Résumé</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

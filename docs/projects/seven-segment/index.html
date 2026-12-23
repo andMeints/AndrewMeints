@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I simulated and wired a clocked display that advances through a sequence, with hold, reset and on/off controls.">
+  <meta name="robots" content="index, follow">
+  <title>Seven-Segment State Machine | Andrew Meints</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/motion.css">
+  <script src="../../assets/js/site.js" defer></script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <nav class="shell header-inner" aria-label="Main navigation">
+    <a class="brand" href="../../">Andrew Meints</a>
+    <a class="button header-resume" href="../../assets/andrew-meints-resume.pdf">View Résumé</a>
+    <div class="header-links">
+      <a href="../../#skills">Skills</a>
+      <a href="../../#projects">Projects</a>
+      <a href="../../contact/">Contact Me</a>
+    </div>
+  </nav>
+</header>
+
+  <main class="shell project-page" id="main" tabindex="-1">
+    <article class="case">
+  <a class="back-link" href="../../#projects">All projects</a>
+  <header class="case-heading">
+    <h1>Seven-Segment State Machine</h1>
+    <p class="lede">I simulated and wired a clocked display that advances through a sequence, with hold, reset and on/off controls.</p>
+    <dl class="case-meta"><div><dt>Role</dt><dd>Logic design and wiring</dd></div><div><dt>Team context</dt><dd>Digital electronics coursework</dd></div><div><dt>Tools</dt><dd>NI Multisim, 555 timer, D flip-flops, Breadboard</dd></div></dl>
+  </header>
+  <figure class="figure project-hero" style="--measure: 1536px; --image-ratio: 0.75000000"><a href="../../assets/images/seven-segment/physical-breadboard-original.png" aria-label="Open full-size image: Full bench photograph of the wired breadboard, seven-segment display and NI myDAQ."><picture><source type="image/webp" srcset="../../assets/images/seven-segment/physical-breadboard-original-480.webp 480w, ../../assets/images/seven-segment/physical-breadboard-original-720.webp 720w, ../../assets/images/seven-segment/physical-breadboard-original-800.webp 800w, ../../assets/images/seven-segment/physical-breadboard-original-1536.webp 1536w" sizes="(min-width: 1320px) 1220px, 92vw"><img src="../../assets/images/seven-segment/physical-breadboard-original.png" alt="Full bench photograph of the wired breadboard, seven-segment display and NI myDAQ." width="1536" height="2048" fetchpriority="high"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The original full bench photograph shows the wired circuit, its display and the data acquisition hardware.</figcaption></figure>
+  <section class="case-section" id="case-clock-and-state"><h2>Remembering the current state</h2><div class="case-layout case-layout-with-figures"><div class="case-copy"><p>I designed a circuit to display one digit at a time. A 555 timer produces the clock pulses. D flip-flops store the current state, which identifies the current step in the sequence. On each clock pulse, the logic moves to the next state and drives the seven-segment display.</p></div><div class="supporting-figures"><figure class="figure " style="--measure: 1452px; --image-ratio: 1.00276243"><a href="../../assets/images/seven-segment/multisim-schematic-original.png" aria-label="Open full-size image: Full NI Multisim circuit schematic showing the timer, state logic and display connections."><picture><source type="image/webp" srcset="../../assets/images/seven-segment/multisim-schematic-original-480.webp 480w, ../../assets/images/seven-segment/multisim-schematic-original-720.webp 720w, ../../assets/images/seven-segment/multisim-schematic-original-800.webp 800w, ../../assets/images/seven-segment/multisim-schematic-original-1452.webp 1452w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/seven-segment/multisim-schematic-original.png" alt="Full NI Multisim circuit schematic showing the timer, state logic and display connections." width="1452" height="1448" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The original complete NI Multisim schematic shows the simulated timer, flip-flops, logic and display connections.</figcaption></figure><figure class="figure " style="--measure: 1162px; --image-ratio: 0.94318182"><a href="../../assets/images/seven-segment/simulated-breadboard-original.png" aria-label="Open full-size image: Full simulated breadboard layout showing the power supply, timer, logic chips and wiring."><picture><source type="image/webp" srcset="../../assets/images/seven-segment/simulated-breadboard-original-480.webp 480w, ../../assets/images/seven-segment/simulated-breadboard-original-720.webp 720w, ../../assets/images/seven-segment/simulated-breadboard-original-800.webp 800w, ../../assets/images/seven-segment/simulated-breadboard-original-1162.webp 1162w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/seven-segment/simulated-breadboard-original.png" alt="Full simulated breadboard layout showing the power supply, timer, logic chips and wiring." width="1162" height="1232" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The original complete simulated breadboard layout shows the power connections, components and wiring used to plan the physical circuit.</figcaption></figure></div></div></section><section class="case-section" id="case-hold-and-reset"><h2>Hold, reset and on/off controls</h2><div class="case-layout case-layout-with-figures"><div class="case-copy"><p>The hold switch pauses the sequence on the current digit. The reset switch returns the circuit to its starting state. A third switch turns the circuit on and off. I simplified the logic, simulated the design in NI Multisim and used the simulated layout as a guide when wiring the physical breadboard.</p></div><div class="supporting-figures"><figure class="figure " style="--measure: 1536px; --image-ratio: 0.75000000"><a href="../../assets/images/seven-segment/physical-breadboard-original.png" aria-label="Open full-size image: Full bench photograph of the wired breadboard, seven-segment display and NI myDAQ."><picture><source type="image/webp" srcset="../../assets/images/seven-segment/physical-breadboard-original-480.webp 480w, ../../assets/images/seven-segment/physical-breadboard-original-720.webp 720w, ../../assets/images/seven-segment/physical-breadboard-original-800.webp 800w, ../../assets/images/seven-segment/physical-breadboard-original-1536.webp 1536w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/seven-segment/physical-breadboard-original.png" alt="Full bench photograph of the wired breadboard, seven-segment display and NI myDAQ." width="1536" height="2048" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The original full bench photograph shows the wired circuit, its display and the data acquisition hardware.</figcaption></figure></div></div></section>
+  
+  
+  
+  <section class="case-section"><h2>Related work</h2><ul><li><a href="../top-loader-classifier/">Top Loader Classifier</a></li></ul></section>
+  <div class="actions"><a href="../../#projects">Back to projects</a></div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="shell footer-inner">
+    <span class="brand">Andrew Meints</span>
+    <nav aria-label="Footer">
+      <a href="../../contact/">Contact Me</a>
+      <a href="https://www.linkedin.com/in/andrew-meints/">LinkedIn</a>
+      <a href="../../assets/andrew-meints-resume.pdf">View Résumé</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

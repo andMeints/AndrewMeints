@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I compared live range scans with an initial room scan to look for someone entering the scanned area.">
+  <meta name="robots" content="index, follow">
+  <title>LiDAR Room Occupancy Detection | Andrew Meints</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/motion.css">
+  <script src="../../assets/js/site.js" defer></script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <nav class="shell header-inner" aria-label="Main navigation">
+    <a class="brand" href="../../">Andrew Meints</a>
+    <a class="button header-resume" href="../../assets/andrew-meints-resume.pdf">View Résumé</a>
+    <div class="header-links">
+      <a href="../../#skills">Skills</a>
+      <a href="../../#projects">Projects</a>
+      <a href="../../contact/">Contact Me</a>
+    </div>
+  </nav>
+</header>
+
+  <main class="shell project-page" id="main" tabindex="-1">
+    <article class="case">
+  <a class="back-link" href="../../#projects">All projects</a>
+  <header class="case-heading">
+    <h1>LiDAR Room Occupancy Detection</h1>
+    <p class="lede">I compared live range scans with an initial room scan to look for someone entering the scanned area.</p>
+    <dl class="case-meta"><div><dt>Role</dt><dd>Detection code and live plotting</dd></div><div><dt>Team context</dt><dd>DePaul University research lab</dd></div><div><dt>Tools</dt><dd>Python, Matplotlib, YD-LiDAR</dd></div></dl>
+  </header>
+  <figure class="figure project-hero" style="--measure: 1400px; --image-ratio: 1.27970750"><a href="../../assets/images/lidar-occupancy/yd-lidar-scanner.jpg" aria-label="Open full-size image: Blue rotating YD-LiDAR unit with its base and motor visible."><picture><source type="image/webp" srcset="../../assets/images/lidar-occupancy/yd-lidar-scanner-480.webp 480w, ../../assets/images/lidar-occupancy/yd-lidar-scanner-800.webp 800w, ../../assets/images/lidar-occupancy/yd-lidar-scanner-1400.webp 1400w" sizes="(min-width: 1320px) 1220px, 92vw"><img src="../../assets/images/lidar-occupancy/yd-lidar-scanner.jpg" alt="Blue rotating YD-LiDAR unit with its base and motor visible." width="1400" height="1094" fetchpriority="high"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The rotating scanner measures distances around the room at successive angles.</figcaption></figure>
+  <section class="case-section" id="case-baseline"><h2>Establishing a baseline</h2><div class="case-layout"><div class="case-copy"><p>The lab was exploring ways to detect a fall without cameras or wearable sensors. My part was room occupancy using a rotating YD-LiDAR, which measures distance at successive angles. I recorded an initial scan as a reference and compared new range readings with that baseline in Python.</p></div></div></section><section class="case-section" id="case-scan-comparison"><h2>Inspecting changes as the scanner runs</h2><div class="case-layout case-layout-with-figures"><div class="case-copy"><p>I used a live polar plot to put the initial and latest scans on the same axes. Angle around the circle shows the scanner direction. Distance from the center shows the measured range. The blue trace is the reference, and the dashed orange trace is the latest scan. Updating the plot during collection let me inspect where returns changed as the detection code ran.</p></div><div class="supporting-figures"><figure class="figure " style="--measure: 1400px; --image-ratio: 1.04555639"><a href="../../assets/images/lidar-occupancy/polar-plot.jpg" aria-label="Open full-size image: Polar plot with angle and range scales and a legend for the initial scan and latest scan."><picture><source type="image/webp" srcset="../../assets/images/lidar-occupancy/polar-plot-480.webp 480w, ../../assets/images/lidar-occupancy/polar-plot-800.webp 800w, ../../assets/images/lidar-occupancy/polar-plot-1400.webp 1400w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/lidar-occupancy/polar-plot.jpg" alt="Polar plot with angle and range scales and a legend for the initial scan and latest scan." width="1400" height="1339" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The plot overlays an initial scan in blue and the most recent scan in dashed orange. The traces overlap near the center in this screenshot.</figcaption></figure></div></div></section><section class="case-section" id="case-scope"><h2>Scope of the occupancy work</h2><div class="case-layout"><div class="case-copy"><p>My code addressed whether a person entered the scanned area. The wider lab effort investigated fall detection. The example image shows the plotting interface with overlapping traces, so it illustrates how the scans are displayed.</p></div></div></section>
+  
+  
+  
+  <section class="case-section"><h2>Related work</h2><ul><li><a href="../seven-segment/">Seven-Segment State Machine</a></li><li><a href="https://github.com/andMeints/occupancy-detection">View the occupancy-detection code on GitHub</a></li></ul></section>
+  <div class="actions"><a href="../../#projects">Back to projects</a></div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="shell footer-inner">
+    <span class="brand">Andrew Meints</span>
+    <nav aria-label="Footer">
+      <a href="../../contact/">Contact Me</a>
+      <a href="https://www.linkedin.com/in/andrew-meints/">LinkedIn</a>
+      <a href="../../assets/andrew-meints-resume.pdf">View Résumé</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

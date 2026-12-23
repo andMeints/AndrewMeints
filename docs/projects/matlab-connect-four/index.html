@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built the player interface and made each valid move land in the lowest open row.">
+  <meta name="robots" content="index, follow">
+  <title>Connect 4 in MATLAB | Andrew Meints</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/motion.css">
+  <script src="../../assets/js/site.js" defer></script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <nav class="shell header-inner" aria-label="Main navigation">
+    <a class="brand" href="../../">Andrew Meints</a>
+    <a class="button header-resume" href="../../assets/andrew-meints-resume.pdf">View Résumé</a>
+    <div class="header-links">
+      <a href="../../#skills">Skills</a>
+      <a href="../../#projects">Projects</a>
+      <a href="../../contact/">Contact Me</a>
+    </div>
+  </nav>
+</header>
+
+  <main class="shell project-page" id="main" tabindex="-1">
+    <article class="case">
+  <a class="back-link" href="../../#projects">All projects</a>
+  <header class="case-heading">
+    <h1>Connect 4 in MATLAB</h1>
+    <p class="lede">I built the player interface and made each valid move land in the lowest open row.</p>
+    <dl class="case-meta"><div><dt>Role</dt><dd>Player interface and placement logic</dd></div><div><dt>Team context</dt><dd>Four-person team</dd></div><div><dt>Tools</dt><dd>MATLAB</dd></div></dl>
+  </header>
+  <figure class="figure project-hero" style="--measure: 1400px; --image-ratio: 1.28676471"><a href="../../assets/images/matlab-connect-four/game-board.jpg" aria-label="Open full-size image: MATLAB game window with red and yellow chips stacked on a blue board and Player 2’s Turn above it."><picture><source type="image/webp" srcset="../../assets/images/matlab-connect-four/game-board-480.webp 480w, ../../assets/images/matlab-connect-four/game-board-800.webp 800w, ../../assets/images/matlab-connect-four/game-board-1400.webp 1400w" sizes="(min-width: 1320px) 1220px, 92vw"><img src="../../assets/images/matlab-connect-four/game-board.jpg" alt="MATLAB game window with red and yellow chips stacked on a blue board and Player 2’s Turn above it." width="1400" height="1088" fetchpriority="high"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The game window shows the current player and where the chips landed after each accepted move.</figcaption></figure>
+  <section class="case-section" id="case-placement"><h2>Turning a column choice into a move</h2><div class="case-layout"><div class="case-copy"><p>I built the player interface and chip-placement logic for our team’s MATLAB project. On a turn, the player chooses a column. My code finds the lowest empty row there, places the piece and updates the board. If the column already has a piece at the bottom, the next piece lands directly above it.</p></div></div></section><section class="case-section" id="case-invalid-input"><h2>Keeping the same player on an invalid move</h2><div class="case-layout case-layout-with-figures"><div class="case-copy"><p>I added input checks so an invalid column choice prompts the same player to try again. Once a choice is accepted, the interface displays the updated board and prompts the next player. The screenshot shows a game in progress, with red and yellow pieces stacked in their columns.</p></div><div class="supporting-figures"><figure class="figure " style="--measure: 1400px; --image-ratio: 1.28676471"><a href="../../assets/images/matlab-connect-four/game-board.jpg" aria-label="Open full-size image: MATLAB game window with red and yellow chips stacked on a blue board and Player 2’s Turn above it."><picture><source type="image/webp" srcset="../../assets/images/matlab-connect-four/game-board-480.webp 480w, ../../assets/images/matlab-connect-four/game-board-800.webp 800w, ../../assets/images/matlab-connect-four/game-board-1400.webp 1400w" sizes="(min-width: 1280px) 590px, (min-width: 900px) 48vw, 86vw"><img src="../../assets/images/matlab-connect-four/game-board.jpg" alt="MATLAB game window with red and yellow chips stacked on a blue board and Player 2’s Turn above it." width="1400" height="1088" loading="lazy" decoding="async"></picture><span class="figure-open">Open full-size image</span></a><figcaption>The game window shows the current player and where the chips landed after each accepted move.</figcaption></figure></div></div></section>
+  
+  
+  
+  <section class="case-section"><h2>Related work</h2><ul><li><a href="../plant-watering/">Automated Plant Watering System</a></li></ul></section>
+  <div class="actions"><a href="../../#projects">Back to projects</a></div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="shell footer-inner">
+    <span class="brand">Andrew Meints</span>
+    <nav aria-label="Footer">
+      <a href="../../contact/">Contact Me</a>
+      <a href="https://www.linkedin.com/in/andrew-meints/">LinkedIn</a>
+      <a href="../../assets/andrew-meints-resume.pdf">View Résumé</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
