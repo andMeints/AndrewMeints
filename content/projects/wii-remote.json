@@ -19,9 +19,9 @@
       "id": "molded-parts"
     },
     {
-      "heading": "Finding dimensions by subtraction",
+      "heading": "Most Difficult Modeling Challenges",
       "paragraphs": [
-        "I chose an origin on the trigger and measured to the endpoints and peaks of its arcs. Those points gave me enough geometry to rebuild the profile with lines and arcs. Where the calipers could not reach between ribs, I took measurements from accessible faces and subtracted the offsets to locate the hidden features. The curved underside of the B Button and its internal ribs made these direct measurements difficult."
+        "The curved underside of the B Button and its internal ribs made direct measurements with calipers difficult. I chose an origin on the trigger and measured to the endpoints and peaks of its arcs, giving me enough geometry to rebuild the profile with lines and arcs. Where the calipers could not reach between ribs, I took measurements from accessible faces and subtracted the offsets to locate the hidden features."
       ],
       "id": "measurements"
     },
@@ -264,6 +264,10 @@
     {
       "label": "Home Button Backing",
       "path": "assets/cad/wii-remote/home-button-backing.stl"
+    },
+    {
+      "label": "Speaker",
+      "path": "assets/cad/wii-remote/speaker.stl"
     }
   ]
 }

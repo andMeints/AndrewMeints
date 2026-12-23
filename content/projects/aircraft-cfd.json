@@ -15,7 +15,7 @@
       "id": "design-context",
       "heading": "Defining an aircraft with the team",
       "paragraphs": [
-        "Our ME3503 team designed a subsonic aircraft inspired by the P-51 Mustang. We worked together on initial aircraft sizing and estimates of lift, drag, propulsion and fuel consumption. The team selected a NACA 641-212 airfoil. My individual role beyond the shared design work was CFD and report writing.",
+        "Our fluid dynamics team designed a subsonic aircraft inspired by the P-51 Mustang. We worked together on initial aircraft sizing and estimates of lift, drag, propulsion and fuel consumption. The team selected a NACA 641-212 airfoil. My individual role beyond the shared design work was CFD and report writing.",
         "Our team's sizing assumed a 67 m/s takeoff speed and 162 m/s cruise speed at 4,000 m. The lift calculations gave a 4.62 m² area for each wing (9.24 m² total), with a 5.17 m span and 0.89 m chord for each wing. Our cruise estimates were approximately 3.42 kN of drag, excluding induced drag, and 554 kW of useful propulsion power. With an assumed overall propulsion efficiency of 28%, we estimated fuel consumption at about 58.74 gallons per hour."
       ]
     },
