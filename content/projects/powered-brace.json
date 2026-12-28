@@ -83,7 +83,7 @@
   ],
   "hero": {
     "path": "assets/images/powered-brace/brace-assembly.jpg",
-    "repeat_in_section": true
+    "repeat_in_section": false
   },
   "cad_section_after": "fit-check",
   "cad_files": [

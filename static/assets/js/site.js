@@ -1,4 +1,5 @@
 const header = document.querySelector(".site-header");
+const stickyHeader = window.matchMedia("(min-width: 640px)");
 
 if (header && "ResizeObserver" in window) {
   const syncHeader = () => {
@@ -15,9 +16,11 @@ const scrollMotion = window.matchMedia(
 const fadeBlocks = Array.from(document.querySelectorAll([
   ".intro-copy",
   ".portrait",
+  ".experience > h2",
+  ".experience-grid > article",
   ".skills > h2",
   ".skills-grid > div",
-  "#projects > h2",
+  "#projects > :is(h1, h2)",
   ".entry",
   ".case-section > h2",
   ".case-copy",
@@ -45,7 +48,7 @@ function updateFades(showInitial = !hasScrolled) {
   if (!scrollMotion.matches) return;
 
   const viewportBottom = document.documentElement.clientHeight;
-  const viewportTop = header?.getBoundingClientRect().bottom ?? 0;
+  const viewportTop = stickyHeader.matches ? Math.max(0, header?.getBoundingClientRect().bottom ?? 0) : 0;
   const usableHeight = viewportBottom - viewportTop;
   const band = Math.min(320, Math.max(96, usableHeight * .44), usableHeight * .48);
   const positions = fadeBlocks.map(block => [block, readPosition(block)]);

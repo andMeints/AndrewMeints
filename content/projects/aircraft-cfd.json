@@ -231,7 +231,7 @@
   ],
   "hero": {
     "path": "assets/images/aircraft-cfd/pressure-contour.png",
-    "repeat_in_section": true
+    "repeat_in_section": false
   },
   "cover": {
     "path": "assets/images/aircraft-cfd/velocity-contour.png",

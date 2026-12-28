@@ -16,7 +16,7 @@ const expectedCases = ['top-loader-classifier', 'wii-remote', 'cnc-machining',
   'powered-brace', 'plant-watering', 'air-piston-machining', 'aircraft-cfd',
   'motor-stand', 'lidar-occupancy',
   'seven-segment', 'matlab-connect-four'];
-const routes = ['', 'contact/', ...(phase === 'example' ? expectedCases.slice(0, 1)
+const routes = ['', 'projects/', 'contact/', ...(phase === 'example' ? expectedCases.slice(0, 1)
   : expectedCases).map(slug => 'projects/' + slug + '/'), 'nonexistent/deep/path/'];
 const standard = [[320,568], [360,800], [390,844], [430,932], [568,320], [768,1024],
   [820,1180], [1024,768], [1280,720], [1440,900], [1920,1080]];

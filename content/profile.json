@@ -1,10 +1,24 @@
 {
   "name": "Andrew Meints",
-  "education": "Mechanical Engineering · The Ohio State University · Expected May 2027",
-  "introduction": "I’m a mechanical engineering student from Chicago interested in product design. I enjoy mechanical design, circuit design, and coding, especially seeing how they come together to create a useful product. I also enjoy building and testing prototypes to learn how a design works and how I can improve it.",
+  "education": "Mechanical Engineering · The Ohio State University · Expected May 2027 · GPA 3.97/4.0 · Tau Beta Pi",
+  "introduction": "I’m a mechanical engineering student from Chicago interested in product design. I enjoy mechanical design, circuit design, and coding, especially seeing how they come together to create a useful product. I also enjoy building and testing prototypes to learn how a design works and how I can improve it. I’m looking for product design engineering roles and can start after I graduate in May 2027.",
   "email": "meints.4@osu.edu",
   "linkedin": "https://www.linkedin.com/in/andrew-meints/",
   "resume": "assets/andrew-meints-resume.pdf",
+  "experience": [
+    {
+      "organization": "Intel",
+      "role": "Process Engineering Intern",
+      "period": "May–August 2025",
+      "summary": "I used SQL to identify pick-and-place errors that caused production losses and built a Python/Tkinter tool to visualize equipment performance."
+    },
+    {
+      "organization": "DePaul University",
+      "role": "Engineering Lab Research Intern",
+      "period": "June–August 2022 and May–August 2024",
+      "summary": "I designed powered brace parts in Fusion 360 and wrote Python code to detect room occupancy using live LiDAR scans."
+    }
+  ],
   "project_order": [
     "top-loader-classifier",
     "wii-remote",
@@ -32,7 +46,8 @@
     {
       "title": "Programming and controls",
       "details": "Python, SQL, MATLAB, Simulink, Arduino",
-      "project": "plant-watering"
+      "project": "plant-watering",
+      "additional_projects": ["lidar-occupancy"]
     },
     {
       "title": "Electronics and testing",

@@ -54,7 +54,7 @@
   ],
   "hero": {
     "path": "assets/images/motor-stand/fixture.jpg",
-    "repeat_in_section": true
+    "repeat_in_section": false
   },
   "cad_section_after": "motor-removal",
   "cad_files": [

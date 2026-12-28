@@ -52,6 +52,6 @@
   ],
   "hero": {
     "path": "assets/images/matlab-connect-four/game-board.jpg",
-    "repeat_in_section": true
+    "repeat_in_section": false
   }
 }

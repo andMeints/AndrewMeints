@@ -246,7 +246,7 @@
         loaded = true;
         enableControls(true);
         render();
-        status.textContent = "Ready: " + option.textContent + ". " + option.dataset.units + ".";
+        status.textContent = "Ready: " + option.textContent + ".";
       } catch (error) {
         if (error.name === "AbortError" || controller !== request) return;
         status.textContent = "3D preview unavailable. " + error.message + " Try reloading the page in a browser that supports WebGL.";

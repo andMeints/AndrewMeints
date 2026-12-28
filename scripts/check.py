@@ -79,7 +79,7 @@ def check_tree(root, base):
         return [f"output directory does not exist: {root}"]
     files = {path.relative_to(root).as_posix(): path for path in root.rglob("*") if path.is_file()}
     pages = {}
-    errors = [f"missing {name}" for name in ("index.html", "contact/index.html", "404.html")
+    errors = [f"missing {name}" for name in ("index.html", "projects/index.html", "contact/index.html", "404.html")
               if name not in files]
     for name, path in sorted(files.items()):
         if path.suffix != ".html":

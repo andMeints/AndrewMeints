@@ -19,6 +19,9 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 ASSET = re.compile(r"assets/(?:[a-z0-9][a-z0-9._-]*/)*[a-z0-9][a-z0-9._-]*")
 BASE = re.compile(r"/(?:[A-Za-z0-9][A-Za-z0-9-]*/)*")
 RESUME = "assets/andrew-meints-resume.pdf"
+PUBLIC_SITE = "https://andmeints.github.io/AndrewMeints/"
+FAVICON = "assets/favicon.svg"
+SOCIAL_WIDTH, SOCIAL_HEIGHT = 1200, 630
 MEDIA_TYPES = {".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
 SITE_CSS = "assets/css/site.css"
 MOTION_CSS = "assets/css/motion.css"
@@ -113,6 +116,9 @@ def validate_content():
     profile = read_json(ROOT / "content/profile.json")
     for key in ("name", "education", "introduction"):
         nonempty_text(profile[key], key)
+    for position in array(profile["experience"], "experience"):
+        for key in ("organization", "role", "period", "summary"):
+            nonempty_text(position[key], f"experience {key}")
     if not re.fullmatch(r"[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", profile["email"]):
         raise ValueError("invalid contact email")
     validate_url(profile["linkedin"])
@@ -201,10 +207,12 @@ def validate_content():
     for skill in array(profile["skills"], "skills"):
         nonempty_text(skill["title"], "skill title")
         nonempty_text(skill["details"], "skill details")
-        if "project" in skill and skill["project"] not in projects:
-            raise ValueError(f"unknown project for skill: {skill['project']!r}")
+        for slug in skill_projects(skill):
+            if slug not in projects:
+                raise ValueError(f"unknown project for skill: {slug!r}")
     if "portrait" in profile:
         validate_figure(profile["portrait"], "assets/images/profile/", assets)
+    assets.update(social_image_path(figure) for figure in social_figures(profile, projects))
     return profile, projects, assets
 
 
@@ -235,7 +243,7 @@ def page_links(profile, href):
         "name": escape(profile["name"]),
         "home": escape(href("")),
         "skills": escape(href("#skills")),
-        "projects": escape(href("#projects")),
+        "projects": escape(href("projects/")),
         "contact": escape(href("contact/")),
         "resume": escape(href(profile["resume"])),
         "linkedin": escape(profile["linkedin"]),
@@ -284,39 +292,92 @@ def project_cover(project):
     return project.get("cover") or next(iter(project["figures"]), None)
 
 
+def project_hero(project):
+    path = project.get("hero", {}).get("path")
+    return next((figure for figure in project["figures"] if figure["path"] == path), None)
+
+
+def social_figure(project):
+    return project_hero(project) or project_cover(project)
+
+
+def social_figures(profile, projects):
+    candidates = [profile.get("portrait"), *(social_figure(project) for project in projects.values())]
+    return {figure["path"]: figure for figure in candidates if figure}.values()
+
+
+def social_image_path(figure):
+    path = PurePosixPath(figure["path"])
+    return path.with_name(path.stem + "-social.jpg").as_posix()
+
+
+def social_metadata(route, title, description, figure):
+    values = {
+        "type": "website",
+        "title": title,
+        "description": description,
+        "url": PUBLIC_SITE + route,
+        "image": PUBLIC_SITE + social_image_path(figure),
+        "image:type": "image/jpeg",
+        "image:width": str(SOCIAL_WIDTH),
+        "image:height": str(SOCIAL_HEIGHT),
+        "image:alt": figure["alt"],
+    }
+    return "\n  ".join(f'<meta property="og:{key}" content="{escape(value)}">'
+                       for key, value in values.items())
+
+
+def skill_projects(skill):
+    primary = [skill["project"]] if "project" in skill else []
+    return primary + texts(skill.get("additional_projects", []), "additional skill projects")
+
+
+def project_entry(project, href, entry_class, heading_tag):
+    cover = project_cover(project)
+    sizes = "(min-width: 1280px) 590px, (min-width: 640px) 45vw, 92vw"
+    if entry_class in {"feature", "feature-secondary"}:
+        sizes = "(min-width: 1280px) 690px, (min-width: 768px) 54vw, 92vw"
+    elif entry_class == "entry-compact":
+        sizes = "(min-width: 960px) 30vw, (min-width: 640px) 45vw, 92vw"
+    cover_html = ""
+    if cover:
+        cover_image = image(cover, href, sizes, False)
+        caption = cover.get("caption")
+        caption_html = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
+        cover_html = f'<figure class="cover">{cover_image}{caption_html}</figure>'
+    return render("project-entry", image=cover_html, entry_class=entry_class,
+                  heading_tag=heading_tag, href=escape(href(project_route(project["slug"]))),
+                  title=escape(project["title"]), takeaway=escape(project["takeaway"]),
+                  role=escape(project["role"]))
+
+
 def home_contents(profile, projects, href, links):
     portrait = profile.get("portrait")
     hero_sizes = "(min-width: 1280px) 405px, (min-width: 768px) 35vw, 86vw"
     intro_figure = (full_figure(portrait, href, immediate=True, css="portrait", sizes=hero_sizes)
                     if portrait else '<div class="portrait portrait-placeholder" aria-hidden="true"></div>')
+    experience = []
+    for position in profile["experience"]:
+        experience.append(
+            f'<article><h3>{escape(position["organization"])}</h3>'
+            f'<p class="experience-role">{escape(position["role"])}</p>'
+            f'<p class="experience-period">{escape(position["period"])}</p>'
+            f'<p>{escape(position["summary"])}</p></article>'
+        )
     skills = []
     for skill in profile["skills"]:
-        project = projects.get(skill.get("project"))
-        evidence = anchor(href(project_route(project["slug"])), project["title"]) if project else ""
+        evidence = "".join(anchor(href(project_route(slug)), projects[slug]["title"])
+                           for slug in skill_projects(skill))
+        if evidence:
+            evidence = f'<div class="skill-projects">{evidence}</div>'
         skills.append(f'<div><h3>{escape(skill["title"])}</h3><p>{escape(skill["details"])}</p>{evidence}</div>')
-    entries = []
-    for index, (slug, project) in enumerate(projects.items()):
-        cover = project_cover(project)
-        entry_class = ""
-        if index == 0:
-            entry_class = "feature"
-        elif slug == "plant-watering":
-            entry_class = "feature-secondary"
-        sizes = "(min-width: 1280px) 590px, (min-width: 640px) 45vw, 92vw"
-        if entry_class:
-            sizes = "(min-width: 1280px) 690px, (min-width: 768px) 54vw, 92vw"
-        cover_html = ""
-        if cover:
-            cover_image = image(cover, href, sizes, False)
-            caption = cover.get("caption")
-            caption_html = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
-            cover_html = f'<figure class="cover">{cover_image}{caption_html}</figure>'
-        entries.append(render("project-entry", image=cover_html, entry_class=entry_class,
-                              href=escape(href(project_route(slug))), title=escape(project["title"]),
-                              takeaway=escape(project["takeaway"]), role=escape(project["role"])))
+    featured_styles = ("feature", "feature-card", "feature-card", "feature-card", "feature-secondary")
+    featured_entries = (project_entry(project, href, style, "h3")
+                        for project, style in zip(projects.values(), featured_styles))
     return render("home", **links, education=escape(profile["education"]),
-                  introduction=escape(profile["introduction"]), skill_entries="".join(skills),
-                  entries="".join(entries), intro_figure=intro_figure)
+                  introduction=escape(profile["introduction"]), experience_entries="".join(experience),
+                  skill_entries="".join(skills), intro_figure=intro_figure,
+                  featured_entries="".join(featured_entries))
 
 
 def case_cad(project, href):
@@ -335,8 +396,7 @@ def case_cad(project, href):
 
 def case_contents(project, projects, href, links):
     hero_settings = project.get("hero", {})
-    hero_path = hero_settings.get("path")
-    hero = next((figure for figure in project["figures"] if figure["path"] == hero_path), None)
+    hero = project_hero(project)
     opening_figure = full_figure(hero, href, immediate=True, direct=True, css="project-hero",
                                  sizes="(min-width: 1320px) 1220px, 92vw")
 
@@ -450,16 +510,20 @@ def generate(staging, preview, base):
     sources = [static]
     if preview:
         sources.insert(0, ROOT.parent / "ReviewAssets")
-    copy_assets(staging, [static], {SITE_CSS, MOTION_CSS, SITE_JS, CAD_CSS, CAD_JS})
+    copy_assets(staging, [static], {SITE_CSS, MOTION_CSS, SITE_JS, CAD_CSS, CAD_JS, FAVICON})
     copy_assets(staging, sources, assets)
     css = (staging / SITE_CSS).read_text(encoding="utf-8")
 
-    def make_page(directory, title, description, kind, contents, cad_enabled=False):
+    def make_page(directory, title, description, kind, contents, social_image,
+                  cad_enabled=False, share_description=None):
         def href(target):
             return relative(directory, target)
 
         links = page_links(profile, href)
+        route = directory.rstrip("/") + "/" if directory else ""
         page = render("layout", title=escape(title), description=escape(description),
+                      favicon=escape(href(FAVICON)),
+                      social=social_metadata(route, title, share_description or description, social_image),
                       stylesheet=escape(href(SITE_CSS)), motion_stylesheet=escape(href(MOTION_CSS)),
                       script=escape(href(SITE_JS)),
                       cad_head=(f'<link rel="stylesheet" href="{escape(href(CAD_CSS))}">'
@@ -470,18 +534,32 @@ def generate(staging, preview, base):
         write(staging / directory / "index.html", page)
 
     name = profile["name"]
+    default_social = social_figure(next(iter(projects.values())))
+    home_social = profile.get("portrait") or default_social
     make_page("", f"{name} | Engineering Portfolio", profile["introduction"], "home",
-              lambda href, links: home_contents(profile, projects, href, links))
+              lambda href, links: home_contents(profile, projects, href, links), home_social,
+              share_description=f"{name} is a mechanical engineering student interested in product design. "
+                                "Explore his projects and engineering experience.")
+    make_page("projects", f"Projects | {name}", f"Explore {name}’s engineering projects in product design, "
+              "manufacturing, electronics and programming.", "projects-page",
+              lambda href, _: render("projects", entries="".join(
+                  project_entry(project, href, "entry-compact", "h2") for project in projects.values())),
+              default_social)
     make_page("contact", f"Contact Me | {name}", f"Contact {name} about mechanical engineering and projects.",
               "contact-page",
               lambda _, links: render("contact", **links, email=escape(profile["email"]),
-                                      mailto=escape("mailto:" + profile["email"])))
+                                      mailto=escape("mailto:" + profile["email"])), home_social)
     for slug, project in projects.items():
         make_page(project_route(slug), f'{project["title"]} | {name}', project["takeaway"], "project-page",
                   lambda href, links: case_contents(project, projects, href, links),
+                  social_figure(project) or default_social,
                   cad_enabled=any(model["path"].endswith(".stl") for model in project.get("cad_files", [])))
     error_links = page_links(profile, lambda target: base + target)
-    write(staging / "404.html", render("error", **error_links, css=css,
+    error_title = f"Page unavailable | {name}"
+    error_description = f"Find your way back to {name}’s engineering portfolio."
+    write(staging / "404.html", render("error", **error_links, css=css, title=escape(error_title),
+                                      description=escape(error_description), favicon=escape(base + FAVICON),
+                                      social=social_metadata("404.html", error_title, error_description, home_social),
                                       header=render("header", **error_links), footer=render("footer", **error_links)))
     write(staging / ".nojekyll", GENERATOR_MARKER + "\n")
     errors = check_tree(staging, base)

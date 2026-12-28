@@ -1,7 +1,7 @@
 {
   "slug": "top-loader-classifier",
   "title": "Top Loader Classifier",
-  "takeaway": "I used a stepped gate to classify rigid sports card holders by thickness and count six sizes.",
+  "takeaway": "I designed a stepped gate to classify rigid sports card holders by thickness and count six sizes.",
   "role": "Solo design, fabrication and programming",
   "context": "Individual project",
   "tools": [
@@ -21,7 +21,7 @@
     {
       "heading": "I made the opening do the measuring",
       "paragraphs": [
-        "I designed a gate with six calibrated openings spanning 20–130 pt. One point (pt) is 0.001 in. A linear actuator opens the gate one step at a time. The first opening the holder falls through identifies its size."
+        "I designed a gate with six opening positions for holders spanning 20–130 pt. One point (pt) is 0.001 in. A linear actuator opens the gate one step at a time. The first opening the holder falls through identifies its size."
       ],
       "steps": [
         "Press the button once to start the automatic sequence of gate openings.",
@@ -35,7 +35,7 @@
       "id": "gate-calibration",
       "heading": "Calibrating the gate",
       "paragraphs": [
-        "I tested holders of known thickness and recorded the actuator command pulse width for the opening that allowed each holder to slide through. The pulse width, measured in microseconds (µs), sets the actuator's calibrated gate position. The device identifies holder size from the opening through which it falls; the ultrasonic sensor detects the drop."
+        "The table lists the recorded actuator command pulse widths for the six planned gate positions. The pulse width, measured in microseconds (µs), sets the actuator’s gate position. The device identifies holder size from the opening through which it falls, and the ultrasonic sensor detects the drop."
       ]
     },
     {
@@ -48,7 +48,7 @@
     {
       "heading": "Checking the prototype",
       "paragraphs": [
-        "I tested the prototype using holders of the six known sizes. The gate stays open until the ultrasonic sensor indicates the holder has been removed, reducing the chance of closing on it."
+        "I tested 20, 55 and 79 pt holders, and the classifier identified the correct size in every test. I would remake the gate with more clearance so I could test the thicker sizes. The gate stays open until the ultrasonic sensor indicates the holder has been removed, reducing the chance of closing on it."
       ],
       "id": "prototype-check"
     }
@@ -105,7 +105,7 @@
         }
       ],
       "alt": "Slim linear actuator with a black motor housing and metal extension arm.",
-      "caption": "The actuator moves the gate to the opening calibrated for each command pulse width.",
+      "caption": "The actuator moves the gate to the position set by each command pulse width.",
       "section": "gate-calibration"
     },
     {

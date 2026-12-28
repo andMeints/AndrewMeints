@@ -111,6 +111,6 @@
   ],
   "hero": {
     "path": "assets/images/seven-segment/physical-breadboard-original.png",
-    "repeat_in_section": true
+    "repeat_in_section": false
   }
 }
