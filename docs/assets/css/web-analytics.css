@@ -1,0 +1,29 @@
+.web-analytics-settings {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin-block-start: .75rem;
+  color: var(--night-secondary);
+}
+
+.web-analytics-settings summary {
+  width: fit-content;
+  min-height: 2.75rem;
+  padding-block: .55rem;
+  color: var(--night-link);
+  cursor: pointer;
+}
+
+.web-analytics-settings p { max-width: 62ch; }
+.web-analytics-status { margin-top: .6rem; }
+
+.web-analytics-toggle {
+  min-height: 2.75rem;
+  margin-top: .55rem;
+  padding: .4rem .7rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--night-text);
+  font: inherit;
+  cursor: pointer;
+}

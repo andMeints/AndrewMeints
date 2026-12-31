@@ -21,6 +21,8 @@ BASE = re.compile(r"/(?:[A-Za-z0-9][A-Za-z0-9-]*/)*")
 RESUME = "assets/andrew-meints-resume.pdf"
 PUBLIC_SITE = "https://andmeints.github.io/AndrewMeints/"
 FAVICON = "assets/favicon.svg"
+ANALYTICS_JS = "assets/js/web-analytics.js"
+ANALYTICS_CSS = "assets/css/web-analytics.css"
 SOCIAL_WIDTH, SOCIAL_HEIGHT = 1200, 630
 MEDIA_TYPES = {".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
 SITE_CSS = "assets/css/site.css"
@@ -510,9 +512,21 @@ def generate(staging, preview, base):
     sources = [static]
     if preview:
         sources.insert(0, ROOT.parent / "ReviewAssets")
-    copy_assets(staging, [static], {SITE_CSS, MOTION_CSS, SITE_JS, CAD_CSS, CAD_JS, FAVICON})
+    copy_assets(staging, [static], {SITE_CSS, MOTION_CSS, SITE_JS, CAD_CSS, CAD_JS, FAVICON,
+                                   ANALYTICS_JS, ANALYTICS_CSS})
     copy_assets(staging, sources, assets)
     css = (staging / SITE_CSS).read_text(encoding="utf-8")
+    public_routes = ["", "contact/", "projects/", *(project_route(slug) for slug in projects)]
+
+    def analytics_head(href, route=None):
+        canonical = PUBLIC_SITE + route if not preview and route in public_routes else ""
+        allowed = " ".join(PUBLIC_SITE + path for path in public_routes) if canonical else ""
+        return (
+            '<meta name="referrer" content="strict-origin-when-cross-origin">\n'
+            f'  <link rel="stylesheet" href="{escape(href(ANALYTICS_CSS))}">\n'
+            f'  <script src="{escape(href(ANALYTICS_JS))}" defer '
+            f'data-analytics-url="{escape(canonical)}" data-analytics-referrers="{escape(allowed)}"></script>'
+        )
 
     def make_page(directory, title, description, kind, contents, social_image,
                   cad_enabled=False, share_description=None):
@@ -523,6 +537,7 @@ def generate(staging, preview, base):
         route = directory.rstrip("/") + "/" if directory else ""
         page = render("layout", title=escape(title), description=escape(description),
                       favicon=escape(href(FAVICON)),
+                      analytics=analytics_head(href, route),
                       social=social_metadata(route, title, share_description or description, social_image),
                       stylesheet=escape(href(SITE_CSS)), motion_stylesheet=escape(href(MOTION_CSS)),
                       script=escape(href(SITE_JS)),
@@ -559,6 +574,7 @@ def generate(staging, preview, base):
     error_description = f"Find your way back to {name}’s engineering portfolio."
     write(staging / "404.html", render("error", **error_links, css=css, title=escape(error_title),
                                       description=escape(error_description), favicon=escape(base + FAVICON),
+                                      analytics=analytics_head(lambda asset: base + asset),
                                       social=social_metadata("404.html", error_title, error_description, home_social),
                                       header=render("header", **error_links), footer=render("footer", **error_links)))
     write(staging / ".nojekyll", GENERATOR_MARKER + "\n")

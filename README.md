@@ -43,6 +43,8 @@ Keep editable CAD originals private. For a SOLIDWORKS part intended for this vie
 
 ## Release after approval
 
+The public portfolio uses Cloudflare Web Analytics for aggregate visits and performance. The manual browser beacon is loaded only on published, canonical portfolio URLs with no query string or fragment. Visitors using Global Privacy Control, Do Not Track, or the footer's opt-out are excluded. The opt-out preference is stored in the visitor's browser and applies to future page loads. The beacon is withheld when a referrer contains an unapproved URL path or domain. This trades some coverage for protection from personal data in URLs. Private previews, custom 404s and direct files such as the résumé do not load the beacon.
+
 Use only assets cleared by Andrew. Stage reviewed web derivatives and the approved résumé at the declared paths under `static/assets/`. The release builder reads assets from that directory. Verify the repository and Pages base with Andrew before generation and deployment.
 
 ```powershell
