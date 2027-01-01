@@ -212,6 +212,9 @@ def validate_content():
         for slug in skill_projects(skill):
             if slug not in projects:
                 raise ValueError(f"unknown project for skill: {slug!r}")
+    for credential in array(profile["certifications"], "certifications"):
+        nonempty_text(credential["title"], "certification title")
+        nonempty_text(credential["details"], "certification details")
     if "portrait" in profile:
         validate_figure(profile["portrait"], "assets/images/profile/", assets)
     assets.update(social_image_path(figure) for figure in social_figures(profile, projects))
@@ -376,9 +379,12 @@ def home_contents(profile, projects, href, links):
     featured_styles = ("feature", "feature-card", "feature-card", "feature-card", "feature-secondary")
     featured_entries = (project_entry(project, href, style, "h3")
                         for project, style in zip(projects.values(), featured_styles))
+    credentials = "".join(f'<div><h3>{escape(credential["title"])}</h3>'
+                          f'<p>{escape(credential["details"])}</p></div>'
+                          for credential in profile["certifications"])
     return render("home", **links, education=escape(profile["education"]),
                   introduction=escape(profile["introduction"]), experience_entries="".join(experience),
-                  skill_entries="".join(skills), intro_figure=intro_figure,
+                  skill_entries="".join(skills), certification_entries=credentials, intro_figure=intro_figure,
                   featured_entries="".join(featured_entries))
 
 

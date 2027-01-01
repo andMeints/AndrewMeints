@@ -35,7 +35,7 @@
   "skills": [
     {
       "title": "CAD and drawings",
-      "details": "SOLIDWORKS, CSWA earned December 2026, Fusion 360, Onshape, GD&T",
+      "details": "SOLIDWORKS, Fusion 360, Onshape, GD&T",
       "project": "wii-remote"
     },
     {
@@ -54,6 +54,12 @@
       "details": "NI Multisim, breadboarding, soldering, sensor calibration",
       "project": "top-loader-classifier"
     }
+  ],
+  "certifications": [
+    {"title": "Certified SOLIDWORKS Associate (CSWA)", "details": "SOLIDWORKS certification · December 2026"},
+    {"title": "MATLAB Onramp", "details": "MathWorks course completion · December 2026"},
+    {"title": "Simulink Onramp", "details": "MathWorks course completion · December 2026"},
+    {"title": "Google Prompting Essentials", "details": "Google course certificate · December 2026"}
   ],
   "portrait": {
     "path": "assets/images/profile/andrew-meints-portrait.png",
